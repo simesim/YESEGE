@@ -33,7 +33,7 @@ function makeTaskCard(task, index) {
     const article = element('article', 'template-item');
     const link = element('a', 'template-link');
     link.href = `theory.html?id=${encodeURIComponent(template.id)}`;
-    link.addEventListener('pointerenter',()=>homeJuza?.react('lets-go',{weight:1}));
+
     const alg = template.mode === 'algorithm';
     const badge = element('span', `template-kind ${alg ? 'template-kind-algorithm' : 'template-kind-code'}`, alg ? 'Алгоритм' : 'Python');
     link.append(element('h4', '', template.title), badge);
@@ -46,7 +46,7 @@ function makeTaskCard(task, index) {
   card.append(summary, list);
   card.addEventListener('toggle', () => {
     if (card.open) {
-      homeJuza?.react('curious',{weight:1});
+
       for (const other of grid.querySelectorAll('.task-card[open]')) {
         if (other !== card) other.open = false;
       }

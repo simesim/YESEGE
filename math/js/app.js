@@ -9,6 +9,7 @@ const all = tasks.flatMap(t => t.formulas.map(f => ({...f, task: t})));
 const state = { catalogQuery:'', catalogFilter:'all', taskQuery:'', taskFilter:'all', opened:new Set(), reviewScope:'todo', reviewList:[], reviewIndex:0, reviewChecked:0, reviewRemembered:0 };
 let toastTimer;
 const mathJuza = window.YesEGEJuza?.mount(document.querySelector('.juz-writing'),{defaultMood:'math-write'});
+const taskDog=window.YesEGEJuza?.mount($('#task-dog'),{defaultMood:'curious'});
 const reviewJuza = window.YesEGEJuza?.mount(document.querySelector('#review-juza'),{defaultMood:'think'});
 const mathWinJuza = window.YesEGEJuza?.mount(document.querySelector('.finish-owl img'),{defaultMood:'with-love'});
 function el(tag, klass, text) { const n=document.createElement(tag); if(klass)n.className=klass; if(text!==undefined)n.textContent=text; return n; }
@@ -70,7 +71,12 @@ function formulaCard(f,index,known) {
   const inner=el('div','formula-inner');inner.hidden=!state.opened.has(f.id);
   const mathematical=el('div','math-display');math(mathematical,f);
   const explanation=el('p','formula-explain',f.explain);
-  inner.append(mathematical,explanation);
+  const guide=el('div','guide formula-guide');
+  const dog=el('img','guide-dog formula-dog');
+  dog.loading='lazy';
+  if(!inner.hidden)window.YesEGEJuza?.paint(dog,'help');
+  guide.append(dog,explanation);
+  inner.append(mathematical,guide);
   if(f.tip)inner.append(el('p','condition',f.tip));
   const actions=el('div','formula-actions');
   const mark=el('button','mark-button'+(remembered?' is-known':''),remembered?'✓ Запомнено · убрать отметку':'✓ Я вспомнил(а)');mark.type='button';
@@ -78,13 +84,17 @@ function formulaCard(f,index,known) {
     const on=!store.has(f.id),saved=store.set(f.id,on);
     if(!saved)showToast('Не удалось сохранить в браузере — отметка временная.');
     else showToast(on?'Формула отмечена как запомненная':'Отметка снята');
-    mathJuza?.react(on?'proud':'think',{weight:2});
+    
     renderTask(Number(currentTask()),false);
+    const visibleCard = [...document.querySelectorAll('.formula-card')].find(card=>card.dataset.formula===f.id);
+    const image = visibleCard?.querySelector('.formula-dog');
+    if(image)window.YesEGEJuza?.paint(image,on?'proud':'think');
+    else taskDog?.react(on?'proud':'think');
   };
   const hide=el('button','text-link','Скрыть формулу');hide.type='button';hide.onclick=()=>{state.opened.delete(f.id);inner.hidden=true;status.textContent='Показать';trigger.setAttribute('aria-expanded','false');card.classList.remove('is-open');trigger.focus();};
   actions.append(mark,hide);inner.append(actions);
   if(state.opened.has(f.id))card.classList.add('is-open');
-  trigger.onclick=()=>{const open=inner.hidden;inner.hidden=!open;status.textContent=open?'Скрыть':'Показать';card.classList.toggle('is-open',open);trigger.setAttribute('aria-expanded',String(open));if(open)state.opened.add(f.id);else state.opened.delete(f.id);};
+  trigger.onclick=()=>{const open=inner.hidden;inner.hidden=!open;status.textContent=open?'Скрыть':'Показать';card.classList.toggle('is-open',open);trigger.setAttribute('aria-expanded',String(open));if(open){state.opened.add(f.id);window.YesEGEJuza?.paint(dog,'help');}else state.opened.delete(f.id);};
   card.append(trigger,inner);return card;
 }
 function currentTask(){const m=location.hash.match(/^#\/task\/(\d+)/);return m?.[1] || 1;}
@@ -107,11 +117,15 @@ function renderTask(number,resetSearch=true) {
   updateGlobal();
 }
 function shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function resetReview(){const known=store.read();state.reviewList=shuffle(all.filter(f=>state.reviewScope==='all'||state.reviewScope==='todo'&&!known.has(f.id)||state.reviewScope==='done'&&known.has(f.id)));state.reviewIndex=0;state.reviewChecked=0;state.reviewRemembered=0;renderReview();}
+function resetReview(){reviewJuza?.react('lets-go',{force:true});const known=store.read();state.reviewList=shuffle(all.filter(f=>state.reviewScope==='all'||state.reviewScope==='todo'&&!known.has(f.id)||state.reviewScope==='done'&&known.has(f.id)));state.reviewIndex=0;state.reviewChecked=0;state.reviewRemembered=0;renderReview();}
 function renderReview(){
   const f=state.reviewList[state.reviewIndex];
   if(!f){$('#review-stage').hidden=true;$('#review-finish').hidden=false;
-    mathWinJuza?.set(state.reviewRemembered >= Math.ceil(state.reviewChecked*.8) && state.reviewChecked>0 ? 'win' : 'with-love',{persist:true,force:true});$('#finish-description').textContent=state.reviewList.length?`Проверено ${state.reviewChecked} формул. Самостоятельно вспомнено: ${state.reviewRemembered}.`:'В выбранной категории пока нет формул. Выбери другой режим повторения.';return;}
+    const finished=state.reviewChecked>0;
+    $('#review-finish .eyebrow').textContent=finished?'РАУНД ЗАВЕРШЁН':'ПОВТОРЕНИЕ';
+    $('#review-finish h2').textContent=finished?'Раунд завершён!':state.reviewList.length?'Все карточки пропущены':'Пока нет карточек';
+    mathWinJuza?.set(!finished?'round-head':state.reviewRemembered===state.reviewList.length?'win':'with-love',{persist:true,force:true});
+    if(finished)mathWinJuza?.react('bye',{hold:2300});$('#finish-description').textContent=state.reviewList.length?`Проверено ${state.reviewChecked} формул. Самостоятельно вспомнено: ${state.reviewRemembered}.`:'В выбранной категории пока нет формул. Выбери другой режим повторения.';return;}
   $('#review-stage').hidden=false;$('#review-finish').hidden=true;
   $('#review-position').textContent=`${state.reviewIndex+1} / ${state.reviewList.length}`;
   $('#review-topic').textContent=`Задание №${f.task.number} · ${f.task.title}`;
@@ -131,8 +145,8 @@ function route(){
   $('#home-screen').hidden=view!=='home';$('#task-screen').hidden=view!=='task';$('#review-screen').hidden=view!=='review';
   $$('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===view));
   if(view==='home'){renderCatalog();mathJuza?.set('math-write',{persist:true,force:true});}
-  if(view==='task'){renderTask(Number(m[1]),true);mathJuza?.react('curious');}
-  if(view==='review'){resetReview();reviewJuza?.react('lets-go');}
+  if(view==='task'){renderTask(Number(m[1]),true);taskDog?.set('curious',{force:true});}
+  if(view==='review'){resetReview();}
   document.title=view==='home'?'YesEGE — формулы по математике':view==='task'?$('#task-heading').textContent+' — YesEGE':'Повторение формул — YesEGE';
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -143,7 +157,7 @@ $$('[data-task-filter]').forEach(b=>b.addEventListener('click',()=>{state.taskFi
 $('#review-scope').addEventListener('change',e=>{state.reviewScope=e.target.value;resetReview();});
 $('#restart-review').addEventListener('click',resetReview);
 $('#finish-retry').addEventListener('click',resetReview);
-$('#review-reveal').addEventListener('click',()=>{reviewJuza?.react('eureka');$('#review-answer').hidden=false;$('#review-reveal').hidden=true;$('#review-skip-row').hidden=true;});
+$('#review-reveal').addEventListener('click',()=>{reviewJuza?.react('eureka',{force:true});$('#review-answer').hidden=false;$('#review-reveal').hidden=true;$('#review-skip-row').hidden=true;});
 $('#review-know').addEventListener('click',()=>finishReviewItem(true));
 $('#review-again').addEventListener('click',()=>finishReviewItem(false));
 $('#review-skip').addEventListener('click',()=>finishReviewItem(null));

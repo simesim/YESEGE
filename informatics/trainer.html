@@ -21,6 +21,7 @@
     <script defer src="vendor/codemirror/matchbrackets.js"></script>
     <script type="module" src="js/trainer.js"></script>
   <link rel="stylesheet" href="../shared/site-shell.css">
+<link rel="stylesheet" href="../shared/juza.css">
 </head>
 
 <body>
@@ -35,7 +36,7 @@
             <h1 id="template-title"></h1>
             <p id="template-condition" class="template-condition"></p>
             <section id="success-panel" class="success-panel" hidden aria-labelledby="success-title">
-                <picture><source media="(prefers-reduced-motion: reduce)" srcset="../shared/juza/happy.png"><img src="../shared/juza/happy.gif" alt="Джуз YesCoding радуется успеху" width="130" height="130"></picture>
+                <picture><img src="../shared/juza/happy.png" alt="Джуз YesCoding радуется успеху" width="130" height="130"></picture>
                 <div>
                     <p class="side-label">Тренировка завершена</p>
                     <h2 id="success-title" tabindex="-1">Все тесты пройдены!</h2>
@@ -59,8 +60,8 @@
                     <div class="editor-foot"><span id="edit-mode"></span><span id="gap-count"></span><span id="cursor-status">Стр. 1, ст. 1</span></div>
                 </section>
                 <aside class="side-panel">
-                    <div class="mascot-area" id="mascot" data-state="idle"><img src="../shared/juza/idle.gif" alt="Джуза ждёт">
-                        <p data-mascot-message class="mascot-message" role="status"></p>
+                    <div class="mascot-area" id="mascot" data-state="idle"><img src="../shared/juza/idle.png" alt="Джуза ждёт">
+                        <p data-mascot-message class="mascot-message speech" role="status"></p>
                     </div>
                     <div class="side-copy">
                         <p class="side-label">Тренировка</p>

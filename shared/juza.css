@@ -1,8 +1,55 @@
-/* Дополнительная иллюстрация на странице разбора; не перекрывает элементы обучения. */
-.juza-theory-corner{display:flex;justify-content:flex-end;max-width:1160px;margin:12px auto 0;padding:0 20px;pointer-events:none}
-.juza-theory-corner img{display:block;width:clamp(72px,11vw,120px);height:auto;object-fit:contain}
-@media (max-width:640px){.juza-theory-corner{margin:0 auto 6px}.juza-theory-corner img{width:80px}}
-
-.review-juza{float:right;width:clamp(75px,16vw,125px);margin:0 0 12px 15px}
-.review-juza img{display:block;width:100%;height:auto;object-fit:contain}
-.review-stage::after{content:'';display:table;clear:both}
+/* Сохраняем пропорции исходных холстов. */
+.hero-art .juz {width:min(100%,313px);height:min(100%,418px);object-position:center}
+.math-hero-visual .juz-writing {max-width:362px}
+.hero-art .mascot-picture {max-width:312px}
+.hero-art .hero-mascot {width:100%;height:auto}
+.guide,body .study-note,#mascot {
+  display:flex;align-items:center;gap:clamp(12px,2vw,24px);
+  background:linear-gradient(112deg,#e8f4ff,#f3fbfa);
+  border:1px solid #dcebf6;border-radius:16px;
+  padding:12px 20px 12px 10px;
+}
+.guide>* {min-width:0;overflow-wrap:anywhere}
+.guide-dog,#mascot img,.finish-owl img {
+  flex:none;width:clamp(88px,10vw,128px);height:auto;aspect-ratio:1;object-fit:contain;display:block;
+}
+.guide .speech,#mascot .speech {
+  position:relative;background:white;border-radius:var(--juza-radius,14px);padding:14px 16px;
+  color:#243b58;font:500 15px/1.5 var(--sans);margin:0;
+}
+.speech::before {content:'';position:absolute;left:-7px;top:calc(50% - 7px);width:14px;height:14px;background:white;transform:rotate(45deg)}
+.explanation,.side-panel,.success-panel {border-radius:var(--juza-radius,14px);overflow:hidden}
+.explanation-body .guide {padding:10px;gap:12px}
+.explanation-body .guide-dog {width:26%;max-width:116px}
+.algorithm-guide {margin-bottom:20px}
+.algorithm-guide .algorithm-intro {padding:0;margin:0;background:none;border:none}
+#mascot {min-height:0;border:none;border-radius:0;gap:12px;padding:14px;flex-direction:column}
+#mascot img {width:150px;height:150px}
+#mascot .speech {width:100%;text-align:center}
+#mascot .speech::before {left:calc(50% - 7px);top:-7px}
+#mascot:is([data-state=error],[data-state=unsure],[data-state=unavailable]) {background:#fff5e5}
+#mascot:is([data-state=hint],[data-state=reveal]) {background:#e5f8f2}
+body .study-note {align-items:center}
+.formula-guide {margin:14px 0}
+.formula-guide .guide-dog {width:88px}
+.formula-guide .formula-explain {margin:0;text-align:left;color:#253c55}
+.review-guide {justify-content:center;margin:20px auto;text-align:left}
+.review-guide .review-caption,.review-guide #review-title {margin:4px 0;text-align:left}
+.review-guide #review-title {font-size:clamp(21px,3vw,32px);line-height:1.14}
+.finish-owl img {margin:auto;width:150px}
+@media(max-width:900px){
+ #mascot {flex-direction:row}
+ #mascot img {width:94px;height:94px}
+ #mascot .speech{text-align:left}
+ #mascot .speech::before{left:-7px;top:calc(50% - 7px)}
+}
+@media(max-width:560px){
+ .guide,body .study-note,#mascot {gap:10px;padding:10px}
+ .guide-dog,.formula-guide .guide-dog,#mascot img {width:72px;height:72px}
+ .guide .speech,#mascot .speech {padding:10px;font-size:14px}
+ .explanation-body {padding:10px}
+ .explanation-body .guide {flex-direction:column;align-items:center}
+ .explanation-body .speech::before {left:calc(50% - 7px);top:-7px}
+ .algorithm-guide,.formula-guide {flex-direction:column}
+ .review-guide #review-title {font-size:19px}
+}

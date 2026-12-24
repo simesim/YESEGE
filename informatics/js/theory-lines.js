@@ -68,6 +68,7 @@ export function renderTheoryLines(lines, elements) {
     prev.disabled = current === 0;
     next.disabled = current === available.length - 1;
     if (focus) button.focus({ preventScroll: true });
+    elements.onLine?.(next.disabled);
     // Прокручиваем только список строк, не всю страницу.
     const rect = button.getBoundingClientRect();
     const viewport = code.getBoundingClientRect();

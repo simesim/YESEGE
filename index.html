@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="shared/site-shell.css">
       <script defer src="shared/juza.js"></script>
 <script defer src="shared/site-shell.js"></script>
+<link rel="stylesheet" href="shared/juza.css">
 </head>
 
 <body>
@@ -44,7 +45,7 @@
             <div class="hero-art" aria-label="Джуз, французский бульдог и маскот YesCoding, с карандашом и блокнотом">
 
 
-                <img class="juz" src="shared/juza/idle.gif" width="362" height="362" alt="Джуз в кепке YC держит карандаш и блокнот">
+                <img class="juz" src="shared/juza/idle.png" width="362" height="362" alt="Джуз в кепке YC держит карандаш и блокнот">
 
             </div>
         </section>
@@ -75,7 +76,14 @@
 <script>
 window.addEventListener('DOMContentLoaded',()=>{
  const dog=window.YesEGEJuza?.mount(document.querySelector('.juz'));
- document.querySelectorAll('.hero a').forEach(a=>a.addEventListener('pointerenter',()=>dog?.react('lets-go',{weight:1})));
+ let nap;
+ function awake(){
+   clearTimeout(nap);
+   if(dog?.state==='sleepy')dog.set('idle',{force:true});
+   nap=setTimeout(()=>{if(!document.hidden)dog?.react('sleepy');},60000);
+ }
+ awake();
+ for(const event of ['pointerdown','keydown','scroll','visibilitychange'])document.addEventListener(event,awake,{passive:true});
 });
 </script>
 </body>

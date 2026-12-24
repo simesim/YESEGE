@@ -5,7 +5,7 @@ import { renderDifficulty } from './difficulty.js';
 import { progress, recommend, PROGRESS_PREFIX } from './progress.js';
 import { paintProgress } from './progress-view.js';
 
-const theoryJuza = window.YesEGEJuza?.mount(document.querySelector('#theory-juza'),{defaultMood:'think'});
+let theoryJuza;
 const status = document.querySelector('#theory-status');
 const content = document.querySelector('#theory-content');
 const id = new URLSearchParams(location.search).get('id');
@@ -54,7 +54,7 @@ async function initTheory() {
       showStatus('Шаблон не найден. Выбери другой в каталоге.');
       return;
     }
-    theoryJuza?.react('eureka');
+
     const { task, config, code } = material;
     document.title = `${config.title} — CodEGE`;
     document.querySelector('#back-link').href = `index.html?task=${task.number}#catalog`;
@@ -64,6 +64,7 @@ async function initTheory() {
     if (config.mode === 'algorithm') {
       document.querySelector('.code-section').hidden = true;
       document.querySelector('.difficulty-section').hidden = true;
+      window.YesEGEJuza?.mount(document.querySelector('#algo-juza'),{defaultMood:'help'});
       const panel = document.querySelector('#algorithm-panel');
       panel.hidden = false;
       document.querySelector('#algorithm-steps').replaceChildren(...config.steps.map((text, index) => {
@@ -90,7 +91,9 @@ async function initTheory() {
     document.querySelector('.difficulty-section').hidden = false;
     document.querySelector('#algorithm-panel').hidden = true;
     const lines = prepareTheory(code, config.explanations);
+    theoryJuza ??= window.YesEGEJuza?.mount(document.querySelector('#theory-juza'),{defaultMood:'help'});
     renderTheoryLines(lines, {
+      onLine: last => theoryJuza?.react(last?'eureka':'think'),
       code: document.querySelector('#template-code'),
       position: document.querySelector('#line-position'),
       selectedCode: document.querySelector('#selected-code'),
@@ -100,7 +103,7 @@ async function initTheory() {
     });
     refreshProgress(true);
     document.querySelector('#start-training').onclick = () => {
-      theoryJuza?.react('lets-go',{weight:2});
+
       const params = new URLSearchParams({ id, level: String(difficulty.selectedLevel) });
       location.href = `trainer.html?${params}`;
     };
@@ -109,7 +112,7 @@ async function initTheory() {
     content.hidden = false;
   } catch (error) {
     console.error('Не удалось загрузить шаблон:', error);
-    theoryJuza?.react('warning',{weight:2});
+
     showStatus('Не удалось открыть шаблон. Попробуй загрузить его ещё раз.', true);
   } finally {
     content.setAttribute('aria-busy', 'false');

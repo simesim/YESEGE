@@ -1,3 +1,5 @@
+.trainer-page { --radius: 0; --juza-radius: 0; }
+
 .trainer-page {
     padding-block: 32px 10px;
     min-height: 66vh;
@@ -90,7 +92,7 @@
     background: transparent;
     color: var(--text);
     border: 1px solid var(--line);
-    border-radius: 2px;
+    border-radius: var(--radius);
     width: 36px;
     height: 32px;
     font-size: 20px;
@@ -516,7 +518,7 @@
     color: var(--text);
     font: inherit;
     padding: 9px;
-    border-radius: 2px;
+    border-radius: var(--radius);
 }
 
 .hint-list {
@@ -568,7 +570,7 @@
     color: var(--lime);
     font: 700 14px/1.4 var(--sans);
     cursor: pointer;
-    border-radius: 2px;
+    border-radius: var(--radius);
 }
 
 .hint-button:hover:not(:disabled) {
@@ -614,3 +616,21 @@
 
 /* Undo/redo use explicit labels instead of standalone arrow glyphs. */
 .tools button#undo,.tools button#redo{font-size:11px;min-width:72px}
+
+.editor-bar,.tools,.mobile-actions,.mobile-symbols {flex-wrap:wrap}
+.tools button,.mobile-editor button {
+  width:auto;height:auto;min-height:36px;padding:7px 10px;
+  background:#fff;border:1px solid #ccdeef;border-radius: var(--radius);
+  color:#254464;font:600 13px/1.3 var(--sans);cursor:pointer
+}
+.tools button.next-gap {background:#216dc1;border-color:#216dc1;color:white;font:700 13px/1.3 var(--sans)}
+.tools button.next-gap:hover:not(:disabled) {background:#165ca9;color:white}
+.mobile-actions,.mobile-symbols {display:flex;gap:5px;margin:6px 10px}
+.mobile-symbols button {font:600 14px/1 var(--mono);min-width:34px;padding:6px}
+.mobile-editor button:hover:not(:disabled){background:#e8f4ff}
+.tools button:disabled,.mobile-editor button:disabled {opacity:.55;cursor:default}
+@media(max-width:600px){
+ .editor-bar {padding:10px}
+ .tools {width:100%;gap:5px}
+ .tools button#undo,.tools button#redo,.tools button.next-gap {width:auto;min-width:0;flex:auto;font-size:12px;padding:7px}
+}

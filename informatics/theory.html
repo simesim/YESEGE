@@ -30,7 +30,7 @@
             <h1 id="template-title"></h1>
             <p id="template-condition" class="template-condition"></p>
             <section class="algorithm-panel" id="algorithm-panel" aria-labelledby="algorithm-title" hidden>
-                <div class="algorithm-intro"><span class="algorithm-tag">ПОШАГОВЫЙ РАЗБОР</span><h2 id="algorithm-title">Как решить задание</h2><p>Разбирай шаги последовательно. Здесь не требуется писать Python.</p></div>
+                <div class="guide algorithm-guide"><img id="algo-juza" class="guide-dog" src="../shared/juza/help.png" alt="" width="120" height="120"><div class="algorithm-intro"><span class="algorithm-tag">ПОШАГОВЫЙ РАЗБОР</span><h2 id="algorithm-title">Как решить задание</h2><p>Разбирай шаги последовательно. Здесь не требуется писать Python.</p></div></div>
                 <ol class="algorithm-steps" id="algorithm-steps"></ol>
                 <div class="algorithm-example"><h3>Разобранный пример</h3><p id="algorithm-example-text"></p></div>
                 <div class="algorithm-mistakes" id="algorithm-mistakes" hidden><h3>На что обратить внимание</h3><ul id="algorithm-mistake-list"></ul></div>
@@ -45,10 +45,10 @@
                         <div class="code-scroll" id="template-code" role="group" aria-label="Строки программы"></div>
                     </div>
                     <aside class="explanation" aria-labelledby="explanation-title">
-                        <div class="explanation-head"><span id="explanation-title">Разбор строки</span><span id="line-position"></span></div>
+                        <div class="explanation-head"><span id="explanation-title">Джуза объясняет</span><span id="line-position"></span></div>
                         <div class="explanation-body" aria-live="polite" aria-atomic="true">
                             <pre class="selected-code"><code id="selected-code"></code></pre>
-                            <p id="line-explanation"></p>
+                            <div class="guide"><img id="theory-juza" class="guide-dog" src="../shared/juza/help.png" alt="" width="120" height="120"><p class="speech" id="line-explanation"></p></div>
                         </div>
                         <div class="line-nav"><button type="button" id="prev-line" aria-label="Предыдущая строка">Предыдущая строка</button><button type="button" id="next-line" aria-label="Следующая строка">Следующая строка</button></div>
                     </aside>
@@ -71,7 +71,7 @@
             </section>
         </article>
         <noscript><p>Для просмотра шаблона включи JavaScript в браузере.</p></noscript>
-    <aside class="juza-theory-corner" aria-label="Джуза помогает изучать шаблон"><img id="theory-juza" src="../shared/juza/think.gif" width="124" height="124" alt="Джуза размышляет" loading="lazy"></aside>
+
     </main>
     <footer class="yc-site-footer" data-site-footer></footer>
 </body>

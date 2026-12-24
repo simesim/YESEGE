@@ -18,7 +18,7 @@ const status = $('#trainer-status');
 const content = $('#trainer-content');
 let editor, hintSession, hintPanel, mobilePanel;
 const mascot = mountMascot($('#mascot'));
-let initialCode;
+let initialCode, failures=0;
 let allowExit = false;
 let completed = false, checking = false, tests, material;
 const client = new PythonClient();
@@ -48,15 +48,14 @@ function finishSuccess(summary) {
   if (completed) return;
   completed = true; allowExit = true; syncWarning();
   let celebration = 'success';
-  try { const previous = progress.read(id); if (level === 100 && !hintSession.summary().usedHints && previous.independent100 >= 2) celebration = 'mastered';
+  try { const previous = progress.read(id); if (level === 100 && !hintSession.summary().usedHints && previous.independent100 === 2) celebration = 'mastered';
+        else if (failures) celebration='recovered';
         else if (!hintSession.summary().usedHints) celebration = 'proud'; } catch {}
-  mascot.set(celebration);
+
   $('#success-mascot-message').textContent = MASCOT_REACTIONS[celebration].text;
   const successImage = $('#success-panel img');
-  const mood = celebration === 'mastered' ? 'win' : celebration === 'proud' ? 'clap' : 'happy';
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  successImage.src = window.YesEGEJuza.path(mood,reduced);
-  $('#success-panel source').srcset = window.YesEGEJuza.path(mood,true);
+  const mood = celebration === 'proud' && level>=75 ? 'clap' : MASCOT_REACTIONS[celebration].image;
+  window.YesEGEJuza?.paint(successImage,mood);
   client.stop();
   $('#success-count').textContent = `Пройдено тестов: ${summary.passed} из ${summary.total}`;
   const query = new URLSearchParams({id, level: String(level)});
@@ -99,7 +98,8 @@ checkButton.onclick = async () => {
     consoleOutput.textContent = `Пройдено тестов: ${summary.passed} из ${summary.total}${summary.success ? '' : '. Исправь код и повтори проверку.'}`;
     if (summary.success) { finishSuccess(summary); return; }
     pythonStatus.textContent = 'Не все тесты пройдены. Исправь код и повтори проверку.';
-    editor.setErrorLine(firstError); mascot.set(firstError ? 'error' : 'unsure');
+    failures++;
+    editor.setErrorLine(firstError); mascot.set(failures>1?'retry':summary.results.some(r=>r.error)?'error':'unsure');
   } catch (error) {
     console.warn(error);
     consoleOutput.textContent = 'Проверку не удалось закончить. Твой код сохранён в редакторе.';
@@ -176,7 +176,7 @@ async function init() {
       onGap: gapId => hintPanel?.select(gapId),
       onHistory: history => { $('#undo').disabled = !history.undo; $('#redo').disabled = !history.redo; mobilePanel?.update(); }
     });
-    hintPanel = mountHints($('#hint-panel'), hintSession, { full: level === 100, onSelect: gapId => editor.selectGap(gapId), onReveal: () => mascot.set('hint') });
+    hintPanel = mountHints($('#hint-panel'), hintSession, { full: level === 100, onSelect: gapId => editor.selectGap(gapId), onReveal: ({stage}) => mascot.set(stage===3?'reveal':'hint') });
     mobilePanel = mountMobileEditor($('#mobile-editor'), editor);
     $('#undo').onclick = () => editor.undo(); $('#redo').onclick = () => editor.redo();
     $('#next-gap').hidden = level === 100;
