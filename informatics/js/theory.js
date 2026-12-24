@@ -5,6 +5,7 @@ import { renderDifficulty } from './difficulty.js';
 import { progress, recommend, PROGRESS_PREFIX } from './progress.js';
 import { paintProgress } from './progress-view.js';
 
+const theoryJuza = window.YesEGEJuza?.mount(document.querySelector('#theory-juza'),{defaultMood:'think'});
 const status = document.querySelector('#theory-status');
 const content = document.querySelector('#theory-content');
 const id = new URLSearchParams(location.search).get('id');
@@ -53,6 +54,7 @@ async function initTheory() {
       showStatus('Шаблон не найден. Выбери другой в каталоге.');
       return;
     }
+    theoryJuza?.react('eureka');
     const { task, config, code } = material;
     document.title = `${config.title} — CodEGE`;
     document.querySelector('#back-link').href = `index.html?task=${task.number}#catalog`;
@@ -98,6 +100,7 @@ async function initTheory() {
     });
     refreshProgress(true);
     document.querySelector('#start-training').onclick = () => {
+      theoryJuza?.react('lets-go',{weight:2});
       const params = new URLSearchParams({ id, level: String(difficulty.selectedLevel) });
       location.href = `trainer.html?${params}`;
     };
@@ -106,6 +109,7 @@ async function initTheory() {
     content.hidden = false;
   } catch (error) {
     console.error('Не удалось загрузить шаблон:', error);
+    theoryJuza?.react('warning',{weight:2});
     showStatus('Не удалось открыть шаблон. Попробуй загрузить его ещё раз.', true);
   } finally {
     content.setAttribute('aria-busy', 'false');

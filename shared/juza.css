@@ -1,0 +1,8 @@
+/* Дополнительная иллюстрация на странице разбора; не перекрывает элементы обучения. */
+.juza-theory-corner{display:flex;justify-content:flex-end;max-width:1160px;margin:12px auto 0;padding:0 20px;pointer-events:none}
+.juza-theory-corner img{display:block;width:clamp(72px,11vw,120px);height:auto;object-fit:contain}
+@media (max-width:640px){.juza-theory-corner{margin:0 auto 6px}.juza-theory-corner img{width:80px}}
+
+.review-juza{float:right;width:clamp(75px,16vw,125px);margin:0 0 12px 15px}
+.review-juza img{display:block;width:100%;height:auto;object-fit:contain}
+.review-stage::after{content:'';display:table;clear:both}

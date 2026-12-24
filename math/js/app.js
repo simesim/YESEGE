@@ -8,6 +8,9 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const all = tasks.flatMap(t => t.formulas.map(f => ({...f, task: t})));
 const state = { catalogQuery:'', catalogFilter:'all', taskQuery:'', taskFilter:'all', opened:new Set(), reviewScope:'todo', reviewList:[], reviewIndex:0, reviewChecked:0, reviewRemembered:0 };
 let toastTimer;
+const mathJuza = window.YesEGEJuza?.mount(document.querySelector('.juz-writing'),{defaultMood:'math-write'});
+const reviewJuza = window.YesEGEJuza?.mount(document.querySelector('#review-juza'),{defaultMood:'think'});
+const mathWinJuza = window.YesEGEJuza?.mount(document.querySelector('.finish-owl img'),{defaultMood:'with-love'});
 function el(tag, klass, text) { const n=document.createElement(tag); if(klass)n.className=klass; if(text!==undefined)n.textContent=text; return n; }
 function learnedCount(formulas, known=store.read()) { return formulas.reduce((n,f)=>n+Number(known.has(f.id)),0); }
 function showToast(message) { const node=$('#toast'); node.textContent=message; node.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>node.classList.remove('show'),2600); }
@@ -75,6 +78,7 @@ function formulaCard(f,index,known) {
     const on=!store.has(f.id),saved=store.set(f.id,on);
     if(!saved)showToast('Не удалось сохранить в браузере — отметка временная.');
     else showToast(on?'Формула отмечена как запомненная':'Отметка снята');
+    mathJuza?.react(on?'proud':'think',{weight:2});
     renderTask(Number(currentTask()),false);
   };
   const hide=el('button','text-link','Скрыть формулу');hide.type='button';hide.onclick=()=>{state.opened.delete(f.id);inner.hidden=true;status.textContent='Показать';trigger.setAttribute('aria-expanded','false');card.classList.remove('is-open');trigger.focus();};
@@ -106,7 +110,8 @@ function shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const
 function resetReview(){const known=store.read();state.reviewList=shuffle(all.filter(f=>state.reviewScope==='all'||state.reviewScope==='todo'&&!known.has(f.id)||state.reviewScope==='done'&&known.has(f.id)));state.reviewIndex=0;state.reviewChecked=0;state.reviewRemembered=0;renderReview();}
 function renderReview(){
   const f=state.reviewList[state.reviewIndex];
-  if(!f){$('#review-stage').hidden=true;$('#review-finish').hidden=false;$('#finish-description').textContent=state.reviewList.length?`Проверено ${state.reviewChecked} формул. Самостоятельно вспомнено: ${state.reviewRemembered}.`:'В выбранной категории пока нет формул. Выбери другой режим повторения.';return;}
+  if(!f){$('#review-stage').hidden=true;$('#review-finish').hidden=false;
+    mathWinJuza?.set(state.reviewRemembered >= Math.ceil(state.reviewChecked*.8) && state.reviewChecked>0 ? 'win' : 'with-love',{persist:true,force:true});$('#finish-description').textContent=state.reviewList.length?`Проверено ${state.reviewChecked} формул. Самостоятельно вспомнено: ${state.reviewRemembered}.`:'В выбранной категории пока нет формул. Выбери другой режим повторения.';return;}
   $('#review-stage').hidden=false;$('#review-finish').hidden=true;
   $('#review-position').textContent=`${state.reviewIndex+1} / ${state.reviewList.length}`;
   $('#review-topic').textContent=`Задание №${f.task.number} · ${f.task.title}`;
@@ -117,7 +122,7 @@ function renderReview(){
 }
 function finishReviewItem(remembers){
   const f=state.reviewList[state.reviewIndex];if(!f)return;
-  if(remembers!==null){state.reviewChecked++;if(remembers)state.reviewRemembered++;const saved=store.set(f.id,remembers);if(!saved)showToast('Не удалось сохранить отметку в браузере.');}
+  if(remembers!==null){reviewJuza?.react(remembers?'clap':'support',{weight:2});state.reviewChecked++;if(remembers)state.reviewRemembered++;const saved=store.set(f.id,remembers);if(!saved)showToast('Не удалось сохранить отметку в браузере.');}
   state.reviewIndex++;updateGlobal();renderReview();
 }
 function route(){
@@ -125,9 +130,9 @@ function route(){
   const view=m?'task':hash.startsWith('#/review')?'review':'home';
   $('#home-screen').hidden=view!=='home';$('#task-screen').hidden=view!=='task';$('#review-screen').hidden=view!=='review';
   $$('[data-nav]').forEach(a=>a.classList.toggle('current',a.dataset.nav===view));
-  if(view==='home')renderCatalog();
-  if(view==='task')renderTask(Number(m[1]),true);
-  if(view==='review'){resetReview();}
+  if(view==='home'){renderCatalog();mathJuza?.set('math-write',{persist:true,force:true});}
+  if(view==='task'){renderTask(Number(m[1]),true);mathJuza?.react('curious');}
+  if(view==='review'){resetReview();reviewJuza?.react('lets-go');}
   document.title=view==='home'?'YesEGE — формулы по математике':view==='task'?$('#task-heading').textContent+' — YesEGE':'Повторение формул — YesEGE';
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -138,7 +143,7 @@ $$('[data-task-filter]').forEach(b=>b.addEventListener('click',()=>{state.taskFi
 $('#review-scope').addEventListener('change',e=>{state.reviewScope=e.target.value;resetReview();});
 $('#restart-review').addEventListener('click',resetReview);
 $('#finish-retry').addEventListener('click',resetReview);
-$('#review-reveal').addEventListener('click',()=>{$('#review-answer').hidden=false;$('#review-reveal').hidden=true;$('#review-skip-row').hidden=true;});
+$('#review-reveal').addEventListener('click',()=>{reviewJuza?.react('eureka');$('#review-answer').hidden=false;$('#review-reveal').hidden=true;$('#review-skip-row').hidden=true;});
 $('#review-know').addEventListener('click',()=>finishReviewItem(true));
 $('#review-again').addEventListener('click',()=>finishReviewItem(false));
 $('#review-skip').addEventListener('click',()=>finishReviewItem(null));

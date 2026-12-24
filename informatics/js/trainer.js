@@ -47,8 +47,16 @@ retryPython.onclick = () => preparePython();
 function finishSuccess(summary) {
   if (completed) return;
   completed = true; allowExit = true; syncWarning();
-  mascot.set('success');
-  $('#success-mascot-message').textContent = MASCOT_REACTIONS.success.text;
+  let celebration = 'success';
+  try { const previous = progress.read(id); if (level === 100 && !hintSession.summary().usedHints && previous.independent100 >= 2) celebration = 'mastered';
+        else if (!hintSession.summary().usedHints) celebration = 'proud'; } catch {}
+  mascot.set(celebration);
+  $('#success-mascot-message').textContent = MASCOT_REACTIONS[celebration].text;
+  const successImage = $('#success-panel img');
+  const mood = celebration === 'mastered' ? 'win' : celebration === 'proud' ? 'clap' : 'happy';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  successImage.src = window.YesEGEJuza.path(mood,reduced);
+  $('#success-panel source').srcset = window.YesEGEJuza.path(mood,true);
   client.stop();
   $('#success-count').textContent = `Пройдено тестов: ${summary.passed} из ${summary.total}`;
   const query = new URLSearchParams({id, level: String(level)});
@@ -91,11 +99,11 @@ checkButton.onclick = async () => {
     consoleOutput.textContent = `Пройдено тестов: ${summary.passed} из ${summary.total}${summary.success ? '' : '. Исправь код и повтори проверку.'}`;
     if (summary.success) { finishSuccess(summary); return; }
     pythonStatus.textContent = 'Не все тесты пройдены. Исправь код и повтори проверку.';
-    editor.setErrorLine(firstError); mascot.set('error');
+    editor.setErrorLine(firstError); mascot.set(firstError ? 'error' : 'unsure');
   } catch (error) {
     console.warn(error);
     consoleOutput.textContent = 'Проверку не удалось закончить. Твой код сохранён в редакторе.';
-    pythonStatus.textContent = 'Ошибка загрузки или выполнения Python.'; mascot.set('error');
+    pythonStatus.textContent = 'Ошибка загрузки или выполнения Python.'; mascot.set('retry');
   } finally {
     checking = false;
     if (!completed) {
