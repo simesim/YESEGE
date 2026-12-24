@@ -2,6 +2,7 @@
 import { loadCatalog } from './catalog-data.js';
 import { progress, PROGRESS_PREFIX } from './progress.js';
 import { paintProgress } from './progress-view.js';
+import { createElement as element } from './dom.js';
 
 const grid = document.querySelector('#task-grid');
 const status = document.querySelector('#catalog-status');
@@ -9,13 +10,6 @@ const count = document.querySelector('#catalog-count');
 const progressNotice = document.querySelector('#catalog-progress-notice');
 const resetAll = document.querySelector('#reset-all-progress');
 const requestedTask = new URLSearchParams(location.search).get('task');
-
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function quantity(n, forms) {
   const last = n % 10, lastTwo = n % 100;

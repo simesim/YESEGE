@@ -17,41 +17,18 @@
     --radius: 4px;
 }
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: 20px;
 }
 
 body {
-    margin: 0;
     background: var(--bg);
     color: var(--text);
     font: 16px/1.5 var(--sans);
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
 img {
-    display: block;
-    max-width: 100%;
     height: auto;
-}
-
-h1,
-h2,
-h3,
-h4,
-p {
-    margin: 0;
 }
 
 :focus-visible {
@@ -232,10 +209,6 @@ nav a:hover,
 
 
 /* Общие состояния загрузки: никаких технических сообщений для ученика. */
-
-[hidden] {
-    display: none !important;
-}
 
 .load-state {
     border: 1px solid var(--line);

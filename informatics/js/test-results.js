@@ -1,3 +1,4 @@
+import { createElement } from './dom.js';
 const hints = {
   SyntaxError: 'Проверь синтаксис: двоеточия, скобки, кавычки и операторы.',
   IndentationError: 'Проверь отступы внутри циклов, условий и функций.',
@@ -17,7 +18,7 @@ const hints = {
   OutputLimit: 'Слишком много данных в консоли. Проверь, что выводишь только нужный результат.',
   MemoryError: 'Программа использует слишком много памяти.'
 };
-const element = (tag, text, cls) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (cls) node.className = cls; return node; };
+const element = (tag, text, cls) => createElement(tag, cls, text);
 function addText(parent, label, value) {
   const group = element('div', undefined, 'test-value');
   group.append(element('span', label), element('pre', value.length > 1500 ? value.slice(0, 1500) + '\n… (показано начало)' : value || '(пусто)'));
