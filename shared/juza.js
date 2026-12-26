@@ -1,16 +1,16 @@
-/* Единый контроллер эмоций Джузы. Не влияет на решение, проверку или сохранение прогресса. */
+/* Единый контроллер эмоций Джуза. Не влияет на решение, проверку или сохранение прогресса. */
 (function (global) {
   'use strict';
   const known = new Set('clap curious eureka happy help lets-go math-write oops proud relieved round-head sleepy support think unsure warning win with-love bye idle'.split(' '));
   const alt = {
-    idle: 'Джуза спокойно ждёт', think: 'Джуза размышляет', 'math-write': 'Джуза решает задачу',
-    curious: 'Джуза заинтересовался', 'lets-go': 'Джуза приглашает начать',
-    happy: 'Джуза радуется', clap: 'Джуза аплодирует', proud: 'Джуза гордится успехом',
-    win: 'Джуза празднует победу', relieved: 'Джуза с облегчением улыбается',
-    help: 'Джуза предлагает подсказку', eureka: 'Джуза придумал решение',
-    oops: 'Джуза заметил ошибку', support: 'Джуза подбадривает', unsure: 'Джуза сомневается',
-    warning: 'Джуза предупреждает', sleepy: 'Джуза сонно моргает', bye: 'Джуза машет на прощание',
-    'with-love': 'Джуза показывает сердечко', 'round-head': 'Джуза дружелюбно улыбается'
+    idle: 'Джуз спокойно ждёт', think: 'Джуз размышляет', 'math-write': 'Джуз решает задачу',
+    curious: 'Джуз заинтересовался', 'lets-go': 'Джуз приглашает начать',
+    happy: 'Джуз радуется', clap: 'Джуз аплодирует', proud: 'Джуз гордится успехом',
+    win: 'Джуз празднует победу', relieved: 'Джуз с облегчением улыбается',
+    help: 'Джуз предлагает подсказку', eureka: 'Джуз придумал решение',
+    oops: 'Джуз заметил ошибку', support: 'Джуз подбадривает', unsure: 'Джуз сомневается',
+    warning: 'Джуз предупреждает', sleepy: 'Джуз сонно моргает', bye: 'Джуз машет на прощание',
+    'with-love': 'Джуз показывает сердечко', 'round-head': 'Джуз дружелюбно улыбается'
   };
   const duration = {happy:2600,clap:2800,win:3500,proud:3300,relieved:2400,curious:2000,
     'lets-go':2100,eureka:2700,help:2600,oops:2300,support:2800,unsure:2400,warning:3300,
@@ -23,8 +23,13 @@
   function paint(img,name) {
     if(!known.has(name))return;
     const src=path(name,reduce.matches);
-    if(img.src!==src)img.src=src;
-    img.alt=alt[name];
+    if(img.src!==src){
+      const preview=new Image();
+      preview.onload=()=>{if(img.dataset.juzaMood===name && reduce.matches===src.endsWith('.png'))img.src=src;};
+      preview.src=src;
+    }
+    img.alt='';
+    img.setAttribute('aria-hidden','true');
     img.dataset.juzaMood=name;
   }
   reduce.addEventListener?.('change',()=>{

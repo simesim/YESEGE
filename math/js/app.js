@@ -71,12 +71,7 @@ function formulaCard(f,index,known) {
   const inner=el('div','formula-inner');inner.hidden=!state.opened.has(f.id);
   const mathematical=el('div','math-display');math(mathematical,f);
   const explanation=el('p','formula-explain',f.explain);
-  const guide=el('div','guide formula-guide');
-  const dog=el('img','guide-dog formula-dog');
-  dog.loading='lazy';
-  if(!inner.hidden)window.YesEGEJuza?.paint(dog,'help');
-  guide.append(dog,explanation);
-  inner.append(mathematical,guide);
+  inner.append(mathematical,explanation);
   if(f.tip)inner.append(el('p','condition',f.tip));
   const actions=el('div','formula-actions');
   const mark=el('button','mark-button'+(remembered?' is-known':''),remembered?'✓ Запомнено · убрать отметку':'✓ Я вспомнил(а)');mark.type='button';
@@ -86,15 +81,12 @@ function formulaCard(f,index,known) {
     else showToast(on?'Формула отмечена как запомненная':'Отметка снята');
     
     renderTask(Number(currentTask()),false);
-    const visibleCard = [...document.querySelectorAll('.formula-card')].find(card=>card.dataset.formula===f.id);
-    const image = visibleCard?.querySelector('.formula-dog');
-    if(image)window.YesEGEJuza?.paint(image,on?'proud':'think');
-    else taskDog?.react(on?'proud':'think');
+    taskDog?.react(on?'proud':'think');
   };
   const hide=el('button','text-link','Скрыть формулу');hide.type='button';hide.onclick=()=>{state.opened.delete(f.id);inner.hidden=true;status.textContent='Показать';trigger.setAttribute('aria-expanded','false');card.classList.remove('is-open');trigger.focus();};
   actions.append(mark,hide);inner.append(actions);
   if(state.opened.has(f.id))card.classList.add('is-open');
-  trigger.onclick=()=>{const open=inner.hidden;inner.hidden=!open;status.textContent=open?'Скрыть':'Показать';card.classList.toggle('is-open',open);trigger.setAttribute('aria-expanded',String(open));if(open){state.opened.add(f.id);window.YesEGEJuza?.paint(dog,'help');}else state.opened.delete(f.id);};
+  trigger.onclick=()=>{const open=inner.hidden;inner.hidden=!open;status.textContent=open?'Скрыть':'Показать';card.classList.toggle('is-open',open);trigger.setAttribute('aria-expanded',String(open));if(open){state.opened.add(f.id);taskDog?.react('help');}else state.opened.delete(f.id);};
   card.append(trigger,inner);return card;
 }
 function currentTask(){const m=location.hash.match(/^#\/task\/(\d+)/);return m?.[1] || 1;}
@@ -117,7 +109,10 @@ function renderTask(number,resetSearch=true) {
   updateGlobal();
 }
 function shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function resetReview(){reviewJuza?.react('lets-go',{force:true});const known=store.read();state.reviewList=shuffle(all.filter(f=>state.reviewScope==='all'||state.reviewScope==='todo'&&!known.has(f.id)||state.reviewScope==='done'&&known.has(f.id)));state.reviewIndex=0;state.reviewChecked=0;state.reviewRemembered=0;renderReview();}
+function reviewPrompt(text){
+  document.querySelector('.review-caption').textContent=text;
+}
+function resetReview(){reviewPrompt('Вспомни формулу');reviewJuza?.react('lets-go',{force:true});const known=store.read();state.reviewList=shuffle(all.filter(f=>state.reviewScope==='all'||state.reviewScope==='todo'&&!known.has(f.id)||state.reviewScope==='done'&&known.has(f.id)));state.reviewIndex=0;state.reviewChecked=0;state.reviewRemembered=0;renderReview();}
 function renderReview(){
   const f=state.reviewList[state.reviewIndex];
   if(!f){$('#review-stage').hidden=true;$('#review-finish').hidden=false;
@@ -125,7 +120,7 @@ function renderReview(){
     $('#review-finish .eyebrow').textContent=finished?'РАУНД ЗАВЕРШЁН':'ПОВТОРЕНИЕ';
     $('#review-finish h2').textContent=finished?'Раунд завершён!':state.reviewList.length?'Все карточки пропущены':'Пока нет карточек';
     mathWinJuza?.set(!finished?'round-head':state.reviewRemembered===state.reviewList.length?'win':'with-love',{persist:true,force:true});
-    if(finished)mathWinJuza?.react('bye',{hold:2300});$('#finish-description').textContent=state.reviewList.length?`Проверено ${state.reviewChecked} формул. Самостоятельно вспомнено: ${state.reviewRemembered}.`:'В выбранной категории пока нет формул. Выбери другой режим повторения.';return;}
+    $('#finish-description').textContent=state.reviewList.length?`Проверено ${state.reviewChecked} формул. Самостоятельно вспомнено: ${state.reviewRemembered}.`:'В выбранной категории пока нет формул. Выбери другой режим повторения.';return;}
   $('#review-stage').hidden=false;$('#review-finish').hidden=true;
   $('#review-position').textContent=`${state.reviewIndex+1} / ${state.reviewList.length}`;
   $('#review-topic').textContent=`Задание №${f.task.number} · ${f.task.title}`;
@@ -137,6 +132,7 @@ function renderReview(){
 function finishReviewItem(remembers){
   const f=state.reviewList[state.reviewIndex];if(!f)return;
   if(remembers!==null){reviewJuza?.react(remembers?'clap':'support',{weight:2});state.reviewChecked++;if(remembers)state.reviewRemembered++;const saved=store.set(f.id,remembers);if(!saved)showToast('Не удалось сохранить отметку в браузере.');}
+  reviewPrompt(remembers===true?'Получилось! Идём дальше':remembers===false?'Вернёмся к ней позже':'Вспомни формулу');
   state.reviewIndex++;updateGlobal();renderReview();
 }
 function route(){
@@ -157,7 +153,7 @@ $$('[data-task-filter]').forEach(b=>b.addEventListener('click',()=>{state.taskFi
 $('#review-scope').addEventListener('change',e=>{state.reviewScope=e.target.value;resetReview();});
 $('#restart-review').addEventListener('click',resetReview);
 $('#finish-retry').addEventListener('click',resetReview);
-$('#review-reveal').addEventListener('click',()=>{reviewJuza?.react('eureka',{force:true});$('#review-answer').hidden=false;$('#review-reveal').hidden=true;$('#review-skip-row').hidden=true;});
+$('#review-reveal').addEventListener('click',()=>{reviewPrompt('Сравни со своим ответом');reviewJuza?.react('eureka',{force:true});$('#review-answer').hidden=false;$('#review-reveal').hidden=true;$('#review-skip-row').hidden=true;});
 $('#review-know').addEventListener('click',()=>finishReviewItem(true));
 $('#review-again').addEventListener('click',()=>finishReviewItem(false));
 $('#review-skip').addEventListener('click',()=>finishReviewItem(null));

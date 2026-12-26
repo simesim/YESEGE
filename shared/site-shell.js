@@ -42,7 +42,7 @@
     const reset = page === 'math' ? '<button type="button" class="yc-shell-reset" id="reset-progress">Сбросить прогресс</button>' : '';
     footer.innerHTML = `
     <div class="yc-shell-container yc-shell-footer-inner">
-      <span class="yc-shell-footer-brand">esCoding <span class="yc-shell-footer-muted">подготовка к ЕГЭ</span></span>
+      <span class="yc-shell-footer-brand">YesCoding <span class="yc-shell-footer-muted">подготовка к ЕГЭ</span></span>
       <div class="yc-shell-footer-links">
         <a href="${paths.home}">Все предметы</a>
         <a href="#main">К началу страницы</a>

@@ -30,9 +30,6 @@
 #mascot:is([data-state=error],[data-state=unsure],[data-state=unavailable]) {background:#fff5e5}
 #mascot:is([data-state=hint],[data-state=reveal]) {background:#e5f8f2}
 body .study-note {align-items:center}
-.formula-guide {margin:14px 0}
-.formula-guide .guide-dog {width:88px}
-.formula-guide .formula-explain {margin:0;text-align:left;color:#253c55}
 .review-guide {justify-content:center;margin:20px auto;text-align:left}
 .review-guide .review-caption,.review-guide #review-title {margin:4px 0;text-align:left}
 .review-guide #review-title {font-size:clamp(21px,3vw,32px);line-height:1.14}
@@ -50,6 +47,32 @@ body .study-note {align-items:center}
  .explanation-body {padding:10px}
  .explanation-body .guide {flex-direction:column;align-items:center}
  .explanation-body .speech::before {left:calc(50% - 7px);top:-7px}
- .algorithm-guide,.formula-guide {flex-direction:column}
+ .algorithm-guide {flex-direction:column}
  .review-guide #review-title {font-size:19px}
+}
+
+/* Джуз и реплика образуют один блок. */
+.hero-art.juz-welcome {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.juz-welcome .juz {height:calc(100% - 68px);width:100%;object-fit:contain;object-position:center bottom}
+.juz-hello {position:relative;background:#eaf5ff;color:#18538b;padding:12px 18px;font:700 clamp(14px,1.3vw,17px)/1.4 var(--font-body);text-align:center}
+.juz-hello::after {content:"";position:absolute;top:100%;left:calc(50% - 10px);border:10px solid transparent;border-top-color:#eaf5ff}
+body .study-note,.guide,.explanation,.guide .speech {border-radius:0}
+body .study-note,.guide,#mascot {background:#f1f8ff;border:0}
+#mascot {display:grid;grid-template-columns:30% 1fr;gap:14px;padding:18px 14px;min-height:145px}
+#mascot img {width:100%;height:auto;aspect-ratio:1;object-fit:contain;object-position:center bottom}
+#mascot .speech {font-size:14px;text-align:left;padding:12px;line-height:1.45}
+#mascot .speech::before {left:-7px;top:calc(50% - 7px)}
+#mascot[data-state="unavailable"] {background:#fff5e5}
+.review-guide {justify-content:flex-start;padding:12px 18px;gap:16px}
+.review-guide>div {flex:1}
+.review-guide .review-caption {font:700 14px/1.35 var(--sans);letter-spacing:0;text-transform:none;color:#2165ac}
+.review-guide .guide-dog,body .study-note .guide-dog {width:96px;height:96px}
+body .study-note {margin:18px 0;padding:8px 16px}
+body .study-note p {color:#465d74}
+@media(max-width:560px){
+ .review-guide,body .study-note,#mascot {padding:10px;gap:10px}
+ .review-guide .guide-dog,body .study-note .guide-dog {width:68px;height:68px}
+ #mascot {min-height:110px;grid-template-columns:72px 1fr}
+ .explanation-body .guide {flex-direction:row}
+ .explanation-body .speech::before {left:-7px;top:calc(50% - 7px)}
 }
