@@ -1,14 +1,15 @@
-import { loadTemplate } from './catalog-data.js';
-import { LEVELS } from './difficulty.js';
-import { generateExercise } from './generator.js';
-import { createPythonEditor } from './editor.js';
-import { PythonClient } from './python-client.js';
-import { loadTests, checkCode } from './checker.js';
-import { renderTest } from './test-results.js';
-import { createHintSession, mountHints } from './hints.js';
-import { progress } from './progress.js';
-import { mountMascot, MASCOT_REACTIONS } from './mascot.js';
-import { mountMobileEditor } from './mobile-editor.js';
+import { showLoadState } from './dom.js?v=f0d609d935';
+import { loadTemplate } from './catalog-data.js?v=856ce37039';
+import { LEVELS } from './difficulty.js?v=38ecb7e68b';
+import { generateExercise } from './generator.js?v=a18fe97e98';
+import { createPythonEditor } from './editor.js?v=bc11b6d025';
+import { PythonClient } from './python-client.js?v=c7f667db7d';
+import { loadTests, checkCode } from './checker.js?v=507b7b4786';
+import { renderTest } from './test-results.js?v=1c5933420d';
+import { createHintSession, mountHints } from './hints.js?v=72a3b5e5e5';
+import { progress } from './progress.js?v=fe09ebefec';
+import { mountMascot, MASCOT_REACTIONS } from './mascot.js?v=1354893b3c';
+import { mountMobileEditor } from './mobile-editor.js?v=b5bb69a96d';
 
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
@@ -39,7 +40,7 @@ async function preparePython({ preserveReaction = false } = {}) {
     checkButton.disabled = checking || completed || !editor || !tests;
   } catch (error) {
     console.warn(error);
-    pythonStatus.textContent = 'Не удалось загрузить Python. Проверь интернет и попробуй снова.';
+    pythonStatus.textContent = 'Не удалось запустить Python. Попробуй загрузить интерпретатор снова.';
     retryPython.hidden = false; mascot.set('unavailable');
   }
 }
@@ -55,7 +56,6 @@ function finishSuccess(summary) {
   $('#success-mascot-message').textContent = MASCOT_REACTIONS[celebration].text;
   const successImage = $('#success-panel img');
   const mood = celebration === 'proud' && level>=75 ? 'clap' : MASCOT_REACTIONS[celebration].image;
-  window.YesEGEJuza?.paint(successImage,mood);
   client.stop();
   $('#success-count').textContent = `Пройдено тестов: ${summary.passed} из ${summary.total}`;
   const query = new URLSearchParams({id, level: String(level)});
@@ -64,6 +64,7 @@ function finishSuccess(summary) {
   $('#catalog-link').href = `index.html?task=${material.task.number}#catalog`;
   $('#repeat-link').onclick = event => { event.preventDefault(); location.reload(); };
   $('#success-panel').hidden = false;
+  window.YesEGEJuza?.paint(successImage,mood);
   $('.editor-panel').hidden = true; $('.side-panel').hidden = true;
   checkButton.hidden = true; retryPython.hidden = true; pythonStatus.hidden = true;
   const result = { id, level, passed: summary.passed, total: summary.total, ...hintSession.summary() };
@@ -83,6 +84,7 @@ checkButton.onclick = async () => {
   editor.setReadOnly(true); editor.setErrorLine(null);
   for (const button of document.querySelectorAll('.tools button')) button.disabled = true;
   resultsNode.replaceChildren();
+  $('#results-jump').hidden = true;
   const code = editor.getCode();
   let firstError = null;
   try {
@@ -107,6 +109,7 @@ checkButton.onclick = async () => {
   } finally {
     checking = false;
     if (!completed) {
+      $('#results-jump').hidden = false;
       editor.setReadOnly(false); hintPanel.setBusy(false); mobilePanel?.setBusy(false);
       $('#undo').disabled = !editor.historySize().undo;
       $('#redo').disabled = !editor.historySize().redo;
@@ -118,15 +121,7 @@ checkButton.onclick = async () => {
   }
 };
 
-function showStatus(message, retry = false) {
-  const p = document.createElement('p'); p.textContent = message;
-  status.replaceChildren(p); status.hidden = false;
-  if (retry) {
-    const button = document.createElement('button');
-    button.type = 'button'; button.className = 'retry-button'; button.textContent = 'Попробовать снова';
-    button.onclick = init; status.append(button);
-  }
-}
+const showStatus = (message,retry=false) => showLoadState(status,message,retry?init:null);
 function changed() { return !completed && editor && editor.getCode() !== initialCode; }
 function preventExit(event) {
   if (changed() && !allowExit) { event.preventDefault(); event.returnValue = ''; }
@@ -138,13 +133,14 @@ function syncWarning() {
 // Предупреждаем о потере текста при выходе через интерфейс.
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href]');
-  if (!link || link.hash === '#main' && link.pathname === location.pathname || !changed() || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  if (!link || link.hash && link.pathname === location.pathname && link.search === location.search || !changed() || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
   if (!confirm('Выйти из тренировки? Написанный код не будет сохранён.')) { event.preventDefault(); return; }
   allowExit = true;
 });
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); else allowExit = false; });
 
 async function init() {
+  content.setAttribute('aria-busy', 'true');
   content.hidden = true; showStatus('Загружаем шаблон…');
   try {
     if (!id || !LEVELS.includes(level)) { showStatus('Выбери шаблон и сложность в каталоге.'); return; }
@@ -155,7 +151,7 @@ async function init() {
     const seed = generateExercise(code, config, level);
     hintSession = createHintSession(seed, config, level, code);
     const locked = level <= 50;
-    document.title = `${config.title} — тренировка — CodEGE`;
+    document.title = `${config.title} — тренировка — YesEGE`;
     $('#back-link').href = `index.html?task=${task.number}#catalog`;
     $('#task-label').textContent = `Задание № ${task.number}`;
     $('#level-label').textContent = `${level}%`;
@@ -167,6 +163,8 @@ async function init() {
     const normalHelp = locked ? 'Восстанови выделенные пропуски. Остальная часть программы защищена.' : level === 100 ? 'Вспомни алгоритм и напиши его с нуля.' : 'Восстанови пропуски. Можно изменять любые строки программы.';
     $('#editor-help').textContent = normalHelp;
     content.hidden = false;
+    editor?.destroy();
+    $('#editor').replaceChildren();
     initialCode = seed.text;
     editor = createPythonEditor($('#editor'), {
       ...seed, locked,
@@ -177,6 +175,7 @@ async function init() {
       onHistory: history => { $('#undo').disabled = !history.undo; $('#redo').disabled = !history.redo; mobilePanel?.update(); }
     });
     hintPanel = mountHints($('#hint-panel'), hintSession, { full: level === 100, onSelect: gapId => editor.selectGap(gapId), onReveal: ({stage}) => mascot.set(stage===3?'reveal':'hint') });
+    $('#mobile-editor').open = matchMedia('(max-width: 850px), (pointer: coarse)').matches;
     mobilePanel = mountMobileEditor($('#mobile-editor'), editor);
     $('#undo').onclick = () => editor.undo(); $('#redo').onclick = () => editor.redo();
     $('#next-gap').hidden = level === 100;
@@ -185,5 +184,6 @@ async function init() {
     editor.refresh();
     preparePython();
   } catch (err) { console.error(err); content.hidden = true; showStatus('Не удалось открыть тренировку. Попробуй снова.', true); }
+  finally { content.setAttribute('aria-busy', 'false'); }
 }
 init();

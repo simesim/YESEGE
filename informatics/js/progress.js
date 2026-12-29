@@ -1,6 +1,6 @@
 /* Только агрегированные результаты завершённых тренировок, отдельно для каждого шаблона. */
-import { LEVELS } from './difficulty.js';
-// localStorage разделяется по origin, но не по пути. Изолируем разные репозитории Pages.
+import { LEVELS } from './difficulty.js?v=38ecb7e68b';
+// Локальное хранилище общее для страниц одного источника и не зависит от пути. Разделяем данные разных репозиториев GitHub Pages.
 export const PROGRESS_PREFIX = `codege:progress:v1:${new URL('../', import.meta.url).pathname}:`;
 const validId = id => typeof id === 'string' && /^[a-zA-Z0-9_-]+$/.test(id);
 export const emptyProgress = () => ({ passedLevels: [], independent100: 0, last: null });

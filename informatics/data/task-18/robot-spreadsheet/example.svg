@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="230" viewBox="0 0 520 230" font-family="Arial, sans-serif" text-anchor="middle"><title>Минимальный путь идёт вправо и вниз, сумма 10. Максимальный путь идёт вниз и вправо, сумма 12.</title>
+<text x="130" y="30.14" fill="#116ab8" font-size="21" font-weight="700">Минимум</text>
+<rect x="59" y="44" width="72" height="66" fill="#e7f2ff" stroke="#b9ccdf" stroke-width="1.5"/>
+<text x="95" y="85.16" fill="#116ab8" font-size="24" font-weight="700">1</text>
+<rect x="131" y="44" width="72" height="66" fill="#e7f2ff" stroke="#b9ccdf" stroke-width="1.5"/>
+<text x="167" y="85.16" fill="#116ab8" font-size="24" font-weight="700">8</text>
+<rect x="59" y="110" width="72" height="66" fill="#ffffff" stroke="#b9ccdf" stroke-width="1.5"/>
+<text x="95" y="151.16" fill="#506781" font-size="24" font-weight="700">10</text>
+<rect x="131" y="110" width="72" height="66" fill="#e7f2ff" stroke="#b9ccdf" stroke-width="1.5"/>
+<text x="167" y="151.16" fill="#116ab8" font-size="24" font-weight="700">1</text>
+<path d="M112 77 L150 77" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M150 77 L140.62223025734545 71.25044048176275" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M150 77 L140.62223025734545 82.74955951823725" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M167 94 L167 125" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M167 125 L172.74955951823725 115.62223025734544" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M167 125 L161.25044048176275 115.62223025734544" stroke="#116ab8" stroke-width="3" fill="none"/>
+<text x="130" y="211.14" fill="#116ab8" font-size="21" font-weight="700">1 + 8 + 1 = 10</text>
+<text x="389" y="30.14" fill="#047260" font-size="21" font-weight="700">Максимум</text>
+<rect x="318" y="44" width="72" height="66" fill="#d9f6ec" stroke="#b9ccdf" stroke-width="1.5"/>
+<text x="354" y="85.16" fill="#047260" font-size="24" font-weight="700">1</text>
+<rect x="390" y="44" width="72" height="66" fill="#ffffff" stroke="#b9ccdf" stroke-width="1.5"/>
+<text x="426" y="85.16" fill="#506781" font-size="24" font-weight="700">8</text>
+<rect x="318" y="110" width="72" height="66" fill="#d9f6ec" stroke="#b9ccdf" stroke-width="1.5"/>
+<text x="354" y="151.16" fill="#047260" font-size="24" font-weight="700">10</text>
+<rect x="390" y="110" width="72" height="66" fill="#d9f6ec" stroke="#b9ccdf" stroke-width="1.5"/>
+<text x="426" y="151.16" fill="#047260" font-size="24" font-weight="700">1</text>
+<path d="M354 94 L354 125" stroke="#047260" stroke-width="3" fill="none"/>
+<path d="M354 125 L359.7495595182373 115.62223025734544" stroke="#047260" stroke-width="3" fill="none"/>
+<path d="M354 125 L348.2504404817627 115.62223025734544" stroke="#047260" stroke-width="3" fill="none"/>
+<path d="M375 143 L405 143" stroke="#047260" stroke-width="3" fill="none"/>
+<path d="M405 143 L395.62223025734545 137.25044048176275" stroke="#047260" stroke-width="3" fill="none"/>
+<path d="M405 143 L395.62223025734545 148.74955951823725" stroke="#047260" stroke-width="3" fill="none"/>
+<text x="389" y="211.14" fill="#047260" font-size="21" font-weight="700">1 + 10 + 1 = 12</text></svg>

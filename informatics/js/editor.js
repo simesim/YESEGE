@@ -1,17 +1,19 @@
-/* Обёртка CodeMirror. API не зависит от конкретного шаблона и генератора. */
+/* Обёртка CodeMirror. Интерфейс не зависит от конкретного шаблона и генератора. */
 const compare = (a, b) => a.line - b.line || a.ch - b.ch;
 
 export function createPythonEditor(host, { text, gaps, locked, onChange, onBlocked, onCursor, onHistory, onGap }) {
   if (!window.CodeMirror) throw new Error('Редактор не загрузился');
+  const compact = matchMedia('(max-width: 680px)');
   const cm = window.CodeMirror(host, {
     value: text, mode: { name: 'python', version: 3 }, theme: 'codege',
     lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false,
     smartIndent: true, autoCloseBrackets: true, matchBrackets: true,
-    autofocus: false, lineWrapping: false, inputStyle: 'textarea',
+    autofocus: false, lineWrapping: compact.matches, fixedGutter: !compact.matches, inputStyle: 'textarea',
     spellcheck: false, autocorrect: false, autocapitalize: false,
     extraKeys: {
       Tab: editor => editor.somethingSelected() ? editor.indentSelection('add') : editor.replaceSelection(' '.repeat(4 - editor.getCursor().ch % 4), 'end', '+input'),
-      'Shift-Tab': editor => editor.indentSelection('subtract')
+      'Shift-Tab': editor => editor.indentSelection('subtract'),
+      Esc: () => { const target=document.querySelector('#next-gap:not([hidden])') || document.querySelector('#check-code:not(:disabled)') || document.querySelector('#mobile-editor summary');target?.focus(); }
     }
   });
   cm.getInputField().setAttribute('aria-label', 'Код программы на Python');
@@ -43,7 +45,7 @@ export function createPythonEditor(host, { text, gaps, locked, onChange, onBlock
   }
   let currentGap = 0;
   cm.clearHistory();
-  if (gaps.length) cm.setSelection(cm.posFromIndex(gaps[0].from), cm.posFromIndex(gaps[0].to));
+  if (gaps.length) cm.setSelection(cm.posFromIndex(gaps[0].from), cm.posFromIndex(gaps[0].to), {scroll:false});
   const reportHistory = () => onHistory?.(cm.historySize());
   cm.on('change', () => { onChange?.(cm.getValue()); reportHistory(); });
   function reportCursor() {
@@ -57,15 +59,23 @@ export function createPythonEditor(host, { text, gaps, locked, onChange, onBlock
   }
   cm.on('cursorActivity', reportCursor);
   reportHistory(); onCursor?.(cm.getCursor());
+  const resize = () => {
+    cm.setOption('fixedGutter', !compact.matches);
+    cm.setOption('lineWrapping', compact.matches);
+    if(compact.matches) cm.scrollTo(0,null);
+    cm.refresh();
+  };
+  compact.addEventListener('change', resize);
   let errorLine = null;
   return {
+    destroy() { compact.removeEventListener('change', resize); cm.getWrapperElement().remove(); },
     getCode: () => cm.getValue(),
     setReadOnly: value => cm.setOption('readOnly', Boolean(value)),
     historySize: () => cm.historySize(),
     isDirty: () => cm.getValue() !== text,
     undo: () => { cm.undo(); cm.focus(); reportHistory(); },
     redo: () => { cm.redo(); cm.focus(); reportHistory(); },
-    refresh: () => cm.refresh(),
+    refresh: () => { cm.refresh(); cm.scrollTo(0,0); },
     indent(direction) {
       if (cm.getOption('readOnly')) return;
       if (direction === 'add' && !cm.somethingSelected()) {

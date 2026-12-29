@@ -1,4 +1,4 @@
-import { createElement } from './dom.js';
+import { createElement } from './dom.js?v=f0d609d935';
 const hints = {
   SyntaxError: 'Проверь синтаксис: двоеточия, скобки, кавычки и операторы.',
   IndentationError: 'Проверь отступы внутри циклов, условий и функций.',

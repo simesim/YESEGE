@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="Arial, sans-serif" text-anchor="middle"><title>Код A равен 01. Потомки 010 и 011 недоступны, так как их начало совпадает с кодом A.</title>
+<path d="M260 30 L146 78" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M260 30 L374 78" stroke="#116ab8" stroke-width="3" fill="none"/>
+<circle cx="260" cy="29" r="21" fill="#e7f2ff" stroke="#116ab8" stroke-width="2"/>
+<text x="260" y="35.8" fill="#116ab8" font-size="20" font-weight="700">•</text>
+<circle cx="374" cy="78" r="21" fill="#e7f2ff" stroke="#116ab8" stroke-width="2"/>
+<text x="374" y="84.8" fill="#116ab8" font-size="20" font-weight="700">1</text>
+<path d="M146 78 L87 139" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M146 78 L226 139" stroke="#116ab8" stroke-width="3" fill="none"/>
+<circle cx="146" cy="78" r="21" fill="#e7f2ff" stroke="#116ab8" stroke-width="2"/>
+<text x="146" y="84.8" fill="#116ab8" font-size="20" font-weight="700">0</text>
+<circle cx="87" cy="139" r="21" fill="#e7f2ff" stroke="#116ab8" stroke-width="2"/>
+<text x="87" y="145.8" fill="#116ab8" font-size="20" font-weight="700">00</text>
+<path d="M226 139 L145 209" stroke="#aa3b29" stroke-width="3" fill="none"/>
+<path d="M226 139 L307 209" stroke="#aa3b29" stroke-width="3" fill="none"/>
+<circle cx="226" cy="139" r="25" fill="#d9f6ec" stroke="#047260" stroke-width="2"/>
+<text x="226" y="145.8" fill="#047260" font-size="20" font-weight="700">01</text>
+<circle cx="145" cy="209" r="28" fill="#ffede7" stroke="#aa3b29" stroke-width="2"/>
+<text x="145" y="215.8" fill="#aa3b29" font-size="20" font-weight="700">010</text>
+<circle cx="307" cy="209" r="28" fill="#ffede7" stroke="#aa3b29" stroke-width="2"/>
+<text x="307" y="215.8" fill="#aa3b29" font-size="20" font-weight="700">011</text>
+<text x="370" y="143.14" fill="#047260" font-size="21" font-weight="700">01 — код A</text>
+<text x="420" y="216.14" fill="#aa3b29" font-size="21" font-weight="700">Нельзя</text></svg>

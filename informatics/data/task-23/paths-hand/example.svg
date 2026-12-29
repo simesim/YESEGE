@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="230" viewBox="0 0 520 230" font-family="Arial, sans-serif" text-anchor="middle"><title>Из 1 в 2 ведут две команды. Далее можно дважды прибавить 1 или умножить 2 на 2. Всего четыре программы.</title>
+<circle cx="42" cy="104" r="21" fill="#e7f2ff" stroke="#116ab8" stroke-width="2"/>
+<text x="42" y="110.8" fill="#116ab8" font-size="20" font-weight="700">1</text>
+<circle cx="185" cy="104" r="21" fill="#e7f2ff" stroke="#116ab8" stroke-width="2"/>
+<text x="185" y="110.8" fill="#116ab8" font-size="20" font-weight="700">2</text>
+<circle cx="332" cy="50" r="21" fill="#e7f2ff" stroke="#116ab8" stroke-width="2"/>
+<text x="332" y="56.8" fill="#116ab8" font-size="20" font-weight="700">3</text>
+<circle cx="474" cy="104" r="21" fill="#d9f6ec" stroke="#047260" stroke-width="2"/>
+<text x="474" y="110.8" fill="#047260" font-size="20" font-weight="700">4</text>
+<path d="M63 93 L163 93" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M163 93 L153.62223025734545 87.25044048176275" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M163 93 L153.62223025734545 98.74955951823725" stroke="#116ab8" stroke-width="3" fill="none"/>
+<text x="113" y="76.46000000000001" fill="#116ab8" font-size="19" font-weight="700">+1</text>
+<path d="M63 115 L163 115" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M163 115 L153.62223025734545 109.25044048176275" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M163 115 L153.62223025734545 120.74955951823725" stroke="#116ab8" stroke-width="3" fill="none"/>
+<text x="113" y="147.46" fill="#116ab8" font-size="19" font-weight="700">×2</text>
+<path d="M206 96 L310 57" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M310 57 L299.20051544376764 54.909274451369" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M310 57 L303.23812569508914 65.67623512155971" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M353 57 L452 96" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M452 96 L445.3821988588614 87.21337903080232" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M452 96 L441.16748979219466 97.91225589234098" stroke="#116ab8" stroke-width="3" fill="none"/>
+<path d="M207 109 L450 109" stroke="#047260" stroke-width="3" fill="none"/>
+<path d="M450 109 L440.62223025734545 103.25044048176275" stroke="#047260" stroke-width="3" fill="none"/>
+<path d="M450 109 L440.62223025734545 114.74955951823725" stroke="#047260" stroke-width="3" fill="none"/>
+<text x="250" y="52.12" fill="#116ab8" font-size="18" font-weight="700">+1</text>
+<text x="418" y="52.12" fill="#116ab8" font-size="18" font-weight="700">+1</text>
+<text x="329" y="142.12" fill="#047260" font-size="18" font-weight="700">×2</text>
+<rect x="46" y="166" width="428" height="49" fill="#d9f6ec" stroke="#d9f6ec" stroke-width="1.5"/>
+<text x="260" y="197.64" fill="#047260" font-size="21" font-weight="700">2 первых шага × 2 пути = 4</text></svg>

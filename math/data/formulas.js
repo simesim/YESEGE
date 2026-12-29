@@ -36,7 +36,7 @@ window.MATH_EGE_DATA = [
         "latex": "S=\\sqrt{p(p-a)(p-b)(p-c)}",
         "plain": "S = √(p(p−a)(p−b)(p−c))",
         "explain": "Площадь треугольника через три стороны.",
-        "tip": "p=\\frac{a+b+c}{2} — полупериметр."
+        "tip": "p = (a + b + c) / 2 — полупериметр."
       },
       {
         "id": "01-05",

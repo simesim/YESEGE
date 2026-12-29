@@ -40,6 +40,7 @@ export function mountHints(host, session, {onSelect, onReveal, full = false} = {
   const list = host.querySelector('#hint-list');
   const note = host.querySelector('#hint-note');
   let busy = false;
+  select.replaceChildren();
   for (const {id,label} of session.targets) {
     const option = document.createElement('option'); option.value = id; option.textContent = label;
     select.append(option);
@@ -60,8 +61,8 @@ export function mountHints(host, session, {onSelect, onReveal, full = false} = {
     select.disabled = busy;
     note.textContent = session.summary().usedHints ? 'Эта тренировка будет считаться прохождением с подсказками.' : 'Подсказки помогут вспомнить код. Самостоятельное прохождение — без подсказок.';
   }
-  select.addEventListener('change', () => { onSelect?.(select.value); render(); });
-  button.addEventListener('click', () => { if (!busy) { const before = session.get(select.value).stage; const result = session.reveal(select.value); render(); if (result.stage > before) onReveal?.(result); } });
+  select.onchange = () => { onSelect?.(select.value); render(); };
+  button.onclick = () => { if (!busy) { const before = session.get(select.value).stage; const result = session.reveal(select.value); render(); if (result.stage > before) onReveal?.(result); } };
   render();
   host.hidden = false;
   return {

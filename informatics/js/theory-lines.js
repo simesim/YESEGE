@@ -1,5 +1,5 @@
 /* Связываем исходные строки с объяснениями. Нумерация начинается с 1. */
-import { highlightPythonLine } from './python-highlight.js';
+import { highlightPythonLine } from './python-highlight.js?v=2c8ccdfad3';
 
 export function prepareTheory(code, explanations) {
   const lines = code.replace(/\r\n?/g, '\n').split('\n');

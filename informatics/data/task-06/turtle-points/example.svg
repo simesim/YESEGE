@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="245" viewBox="0 0 520 245" font-family="Arial, sans-serif" text-anchor="middle"><title>Шесть целочисленных точек лежат строго внутри прямоугольника. Точки на его сторонах исключены.</title>
+<path d="M49 28 L49 202" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="49" y="227.78" fill="#506781" font-size="17" font-weight="700">0</text>
+<path d="M107 28 L107 202" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="107" y="227.78" fill="#506781" font-size="17" font-weight="700">1</text>
+<path d="M165 28 L165 202" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="165" y="227.78" fill="#506781" font-size="17" font-weight="700">2</text>
+<path d="M223 28 L223 202" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="223" y="227.78" fill="#506781" font-size="17" font-weight="700">3</text>
+<path d="M281 28 L281 202" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="281" y="227.78" fill="#506781" font-size="17" font-weight="700">4</text>
+<path d="M49 202 L281 202" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="26" y="207.78" fill="#506781" font-size="17" font-weight="700">0</text>
+<path d="M49 144 L281 144" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="26" y="149.78" fill="#506781" font-size="17" font-weight="700">1</text>
+<path d="M49 86 L281 86" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="26" y="91.78" fill="#506781" font-size="17" font-weight="700">2</text>
+<path d="M49 28 L281 28" stroke="#b9ccdf" stroke-width="1.5" fill="none"/>
+<text x="26" y="33.78" fill="#506781" font-size="17" font-weight="700">3</text>
+<rect x="49" y="28" width="232" height="174" fill="none" stroke="#116ab8" stroke-width="1.5"/>
+<circle cx="107" cy="86" r="7" fill="#047260" stroke="#047260" stroke-width="2"/>
+<text x="107" y="92.8" fill="#047260" font-size="20" font-weight="700">
+</text>
+<circle cx="107" cy="144" r="7" fill="#047260" stroke="#047260" stroke-width="2"/>
+<text x="107" y="150.8" fill="#047260" font-size="20" font-weight="700">
+</text>
+<circle cx="165" cy="86" r="7" fill="#047260" stroke="#047260" stroke-width="2"/>
+<text x="165" y="92.8" fill="#047260" font-size="20" font-weight="700">
+</text>
+<circle cx="165" cy="144" r="7" fill="#047260" stroke="#047260" stroke-width="2"/>
+<text x="165" y="150.8" fill="#047260" font-size="20" font-weight="700">
+</text>
+<circle cx="223" cy="86" r="7" fill="#047260" stroke="#047260" stroke-width="2"/>
+<text x="223" y="92.8" fill="#047260" font-size="20" font-weight="700">
+</text>
+<circle cx="223" cy="144" r="7" fill="#047260" stroke="#047260" stroke-width="2"/>
+<text x="223" y="150.8" fill="#047260" font-size="20" font-weight="700">
+</text>
+<text x="398" y="68.14" fill="#047260" font-size="21" font-weight="700">Внутри</text>
+<text x="398" y="110.14" fill="#162b43" font-size="21" font-weight="700">x = 1, 2, 3</text>
+<text x="398" y="144.14" fill="#162b43" font-size="21" font-weight="700">y = 1, 2</text>
+<rect x="313" y="167" width="175" height="46" fill="#d9f6ec" stroke="#d9f6ec" stroke-width="1.5"/>
+<text x="400.5" y="197.14" fill="#047260" font-size="21" font-weight="700">3 × 2 = 6</text></svg>

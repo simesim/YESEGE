@@ -1,4 +1,4 @@
-/* Браузеры блокируют fetch локальных файлов. Не оставляем бесконечную загрузку. */
+/* Браузеры блокируют сетевой запрос к локальному файлу. Не оставляем бесконечную загрузку. */
 if (location.protocol === 'file:') {
   const status = document.querySelector('#catalog-status, #theory-status, #trainer-status');
   if (status) status.textContent = 'Задания доступны при открытии сайта по веб-адресу.';

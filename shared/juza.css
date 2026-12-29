@@ -1,78 +1,98 @@
-/* Сохраняем пропорции исходных холстов. */
-.hero-art .juz {width:min(100%,313px);height:min(100%,418px);object-position:center}
-.math-hero-visual .juz-writing {max-width:362px}
-.hero-art .mascot-picture {max-width:312px}
-.hero-art .hero-mascot {width:100%;height:auto}
-.guide,body .study-note,#mascot {
-  display:flex;align-items:center;gap:clamp(12px,2vw,24px);
-  background:linear-gradient(112deg,#e8f4ff,#f3fbfa);
-  border:1px solid #dcebf6;border-radius:16px;
-  padding:12px 20px 12px 10px;
+/* Неподвижная рамка обрезает прозрачные поля с учётом движения Джуза. */
+.juz-frame {
+  display: grid;
+  width: fit-content;
+  height: fit-content;
+  flex: none;
+  background: white;
+  border-radius: 50%;
+  overflow: hidden;
 }
-.guide>* {min-width:0;overflow-wrap:anywhere}
-.guide-dog,#mascot img,.finish-owl img {
-  flex:none;width:clamp(88px,10vw,128px);height:auto;aspect-ratio:1;object-fit:contain;display:block;
+img[data-juza-mood] {
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translate(var(--juz-x, -1%), var(--juz-y, 6%)) scale(var(--juz-scale, 1));
 }
-.guide .speech,#mascot .speech {
-  position:relative;background:white;border-radius:var(--juza-radius,14px);padding:14px 16px;
-  color:#243b58;font:500 15px/1.5 var(--sans);margin:0;
+img[data-juza-mood="idle"] { --juz-y: 8%; }
+img[data-juza-mood="math-write"] { --juz-y: 8%; --juz-scale: .94; --juz-x: -2%; }
+img[data-juza-mood="happy"] { --juz-y: 10%; --juz-x: -2%; }
+img[data-juza-mood="with-love"] { --juz-y: 11%; --juz-x: -3%; }
+img[data-juza-mood="round-head"] { --juz-y: 12%; --juz-x: -3%; }
+img[data-juza-mood="win"] { --juz-y: 15%; --juz-scale: 1.09; --juz-x: -4%; }
+.juz-line {
+  position: relative;
+  z-index: 1;
+  color: var(--blue);
+  background: var(--blue-tint);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  max-width: 32ch;
+  text-wrap: balance;
 }
-.speech::before {content:'';position:absolute;left:-7px;top:calc(50% - 7px);width:14px;height:14px;background:white;transform:rotate(45deg)}
-.explanation,.side-panel,.success-panel {border-radius:var(--juza-radius,14px);overflow:hidden}
-.explanation-body .guide {padding:10px;gap:12px}
-.explanation-body .guide-dog {width:26%;max-width:116px}
-.algorithm-guide {margin-bottom:20px}
-.algorithm-guide .algorithm-intro {padding:0;margin:0;background:none;border:none}
-#mascot {min-height:0;border:none;border-radius:0;gap:12px;padding:14px;flex-direction:column}
-#mascot img {width:150px;height:150px}
-#mascot .speech {width:100%;text-align:center}
-#mascot .speech::before {left:calc(50% - 7px);top:-7px}
-#mascot:is([data-state=error],[data-state=unsure],[data-state=unavailable]) {background:#fff5e5}
-#mascot:is([data-state=hint],[data-state=reveal]) {background:#e5f8f2}
-body .study-note {align-items:center}
-.review-guide {justify-content:center;margin:20px auto;text-align:left}
-.review-guide .review-caption,.review-guide #review-title {margin:4px 0;text-align:left}
-.review-guide #review-title {font-size:clamp(21px,3vw,32px);line-height:1.14}
-.finish-owl img {margin:auto;width:150px}
-@media(max-width:900px){
- #mascot {flex-direction:row}
- #mascot img {width:94px;height:94px}
- #mascot .speech{text-align:left}
- #mascot .speech::before{left:-7px;top:calc(50% - 7px)}
-}
-@media(max-width:560px){
- .guide,body .study-note,#mascot {gap:10px;padding:10px}
- .guide-dog,.formula-guide .guide-dog,#mascot img {width:72px;height:72px}
- .guide .speech,#mascot .speech {padding:10px;font-size:14px}
- .explanation-body {padding:10px}
- .explanation-body .guide {flex-direction:column;align-items:center}
- .explanation-body .speech::before {left:calc(50% - 7px);top:-7px}
- .algorithm-guide {flex-direction:column}
- .review-guide #review-title {font-size:19px}
+.juz-line::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 8px);
+  border: 8px solid transparent;
+  border-top-color: var(--blue-tint);
 }
 
-/* Джуз и реплика образуют один блок. */
-.hero-art.juz-welcome {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.juz-welcome .juz {height:calc(100% - 68px);width:100%;object-fit:contain;object-position:center bottom}
-.juz-hello {position:relative;background:#eaf5ff;color:#18538b;padding:12px 18px;font:700 clamp(14px,1.3vw,17px)/1.4 var(--font-body);text-align:center}
-.juz-hello::after {content:"";position:absolute;top:100%;left:calc(50% - 10px);border:10px solid transparent;border-top-color:#eaf5ff}
-body .study-note,.guide,.explanation,.guide .speech {border-radius:0}
-body .study-note,.guide,#mascot {background:#f1f8ff;border:0}
-#mascot {display:grid;grid-template-columns:30% 1fr;gap:14px;padding:18px 14px;min-height:145px}
-#mascot img {width:100%;height:auto;aspect-ratio:1;object-fit:contain;object-position:center bottom}
-#mascot .speech {font-size:14px;text-align:left;padding:12px;line-height:1.45}
-#mascot .speech::before {left:-7px;top:calc(50% - 7px)}
-#mascot[data-state="unavailable"] {background:#fff5e5}
-.review-guide {justify-content:flex-start;padding:12px 18px;gap:16px}
-.review-guide>div {flex:1}
-.review-guide .review-caption {font:700 14px/1.35 var(--sans);letter-spacing:0;text-transform:none;color:#2165ac}
-.review-guide .guide-dog,body .study-note .guide-dog {width:96px;height:96px}
-body .study-note {margin:18px 0;padding:8px 16px}
-body .study-note p {color:#465d74}
-@media(max-width:560px){
- .review-guide,body .study-note,#mascot {padding:10px;gap:10px}
- .review-guide .guide-dog,body .study-note .guide-dog {width:68px;height:68px}
- #mascot {min-height:110px;grid-template-columns:72px 1fr}
- .explanation-body .guide {flex-direction:row}
- .explanation-body .speech::before {left:-7px;top:calc(50% - 7px)}
+.guide,.study-note,.mascot-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--brand);
+  background: var(--blue-tint);
+}
+
+.guide-dog,.mascot-area img {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+
+.guide>div,.study-note>div,.speech {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.guide .speech,.mascot-message {
+  font-size: .94rem;
+  line-height: 1.55;
+}
+
+.study-note p,.guide p {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.mascot-area[data-state=unavailable],.mascot-area[data-state=error],.mascot-area[data-state=retry] {
+  background: var(--warning-bg);
+  border-color: var(--amber);
+}
+
+.mascot-area[data-state=success],.mascot-area[data-state=mastered] {
+  background: var(--green-tint);
+  border-color: var(--mint);
+}
+
+@media(max-width:780px) {
+  .juz-line { margin-bottom: 12px; font-size: .9rem; padding: 10px 12px; }
+}
+
+@media(max-width:500px) {
+  .guide,.study-note,.mascot-area {
+    gap: 10px;
+    padding: 10px;
+  }
+  .guide-dog,.mascot-area img {
+    width: 64px;
+    height: 64px;
+  }
 }

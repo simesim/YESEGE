@@ -1,0 +1,299 @@
+/* Общие элементы управления, оформление разделов и обратная связь. */
+button,.btn,.button {
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--white);
+  min-height: 44px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: .9rem;
+  line-height: 1.35;
+  transition: background var(--duration),border-color var(--duration),color var(--duration);
+}
+
+:where(.btn,.button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+:is(button,.btn,.button):where(:not(:disabled)):hover {
+  background: var(--blue-tint);
+  border-color: var(--brand);
+}
+
+:is(.btn-primary,.button,.primary) {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+:is(.btn-primary,.button,.primary):where(:not(:disabled)):hover {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+}
+
+:is(.btn-outline,.hint-button,.ink-open,.retry-button) {
+  color: var(--blue);
+}
+
+:is(button,.button):disabled {
+  background: var(--paper);
+  color: #677586;
+  border-color: var(--line);
+}
+
+.text-link,.result-link,.reset-progress,.yc-shell-reset {
+  color: var(--blue);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: .9rem;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+.text-link:hover,.result-link:hover {
+  color: var(--blue-hover);
+}
+
+:where(input:not([type=radio]),select) {
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  min-height: 46px;
+  background: var(--white);
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--control-line);
+  padding-inline: 14px 10px;
+  background: var(--white);
+  color: var(--muted);
+  min-width: 0;
+  flex: 1;
+}
+.search-box svg { flex: none; }
+.search-box input {
+  border: 0;
+  min-height: 44px;
+  min-width: 0;
+  color: var(--ink);
+  padding: 8px 0;
+  background: transparent;
+  font-size: 1rem;
+}
+.search-box input::placeholder { color: #60738a; opacity: 1; }
+.search-box:focus-within {
+  border-color: var(--blue);
+  outline: 2px solid var(--selection);
+  outline-offset: 1px;
+}
+.search-box:focus-within input { outline: none; }
+.filters,.finish-actions,.result-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.chip {
+  min-height: 46px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 700;
+  padding-inline: 16px;
+}
+.chip.active, .chip[aria-pressed=true]:hover {
+  background: var(--blue-tint);
+  border-color: var(--sky);
+  color: var(--blue-hover);
+}
+
+.section-heading,.section-header,.section-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.section-heading p,.catalog-total {
+  font-size: .875rem;
+  color: var(--muted);
+}
+
+.catalog,.catalog-section {
+  padding-block: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+/* Список занимает место заранее, поэтому ссылки под ним не прыгают при загрузке. */
+.task-grid[aria-busy="true"],
+.template-page:has(#theory-content[aria-busy="true"]),
+.trainer-page:has(#trainer-content[aria-busy="true"]) {
+  min-height: 100vh;
+}
+
+.empty-state,.load-state {
+  padding: var(--space-5);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-block: var(--space-4);
+}
+
+.load-state p,.empty-state p {
+  color: var(--muted);
+}
+
+.load-state button {
+  margin-top: 12px;
+}
+
+.progress-notice {
+  margin: 12px 0;
+  padding: 12px;
+  border-left: 3px solid var(--amber);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.task-label,.eyebrow,.side-label {
+  font-size: .8rem;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.breadcrumbs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: .875rem;
+  margin-bottom: var(--space-5);
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.template-page,.trainer-page,.detail-page,.review-page {
+  padding-block: var(--space-5) var(--space-7);
+}
+
+#back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+#back-link::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: 2px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+.template-page h1,.trainer-page h1,.detail-heading h1 {
+  font-size: clamp(1.7rem,2.7vw,2.35rem);
+  margin-block: 8px 12px;
+}
+
+.template-condition,.detail-desc {
+  max-width: 80ch;
+  line-height: 1.65;
+}
+
+.template-condition {
+  overflow-wrap: anywhere;
+  margin-bottom: var(--space-5);
+}
+
+.passed-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.passed-level {
+  font: 12px/1.5 var(--mono);
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.passed-level.is-passed {
+  color: var(--green);
+  background: var(--green-tint);
+  border-color: #a1cfc2;
+}
+
+.mastery-status {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.mastery-status[data-state=mastered] {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.template-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Общие макеты каталогов. */
+.card-number, .task-number {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--blue);
+  background: var(--blue-tint);
+  font: 700 1rem/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--line);
+  overflow: hidden;
+  color: var(--green);
+}
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--mint); }
+progress::-moz-progress-bar { background: var(--mint); }
+
+@media(max-width: 600px) {
+  .template-page,.trainer-page,.detail-page,.review-page { padding-block: 14px 28px; }
+  .breadcrumbs { min-height: 40px; margin-bottom: 10px; }
+  .template-condition,.detail-desc { font-size: .94rem; line-height: 1.55; }
+  .section-heading,.section-header { align-items: center; gap: 6px 12px; }
+  .section-heading p,.catalog-total { font-size: .8rem; }
+  .catalog,.catalog-section { padding-top: 18px; }
+}
+@media(max-width: 360px) {
+  .section-heading p,.catalog-total { font-size: .76rem; }
+  .search-box input::placeholder { font-size: .85rem; }
+}

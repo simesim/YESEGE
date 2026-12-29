@@ -1,9 +1,10 @@
 /* Загрузка шаблона и интерактивный построчный разбор. */
-import { loadTemplate } from './catalog-data.js';
-import { prepareTheory, renderTheoryLines } from './theory-lines.js';
-import { renderDifficulty } from './difficulty.js';
-import { progress, recommend, PROGRESS_PREFIX } from './progress.js';
-import { paintProgress } from './progress-view.js';
+import { showLoadState } from './dom.js?v=f0d609d935';
+import { loadTemplate } from './catalog-data.js?v=856ce37039';
+import { prepareTheory, renderTheoryLines } from './theory-lines.js?v=51bbedbed8';
+import { renderDifficulty } from './difficulty.js?v=38ecb7e68b';
+import { progress, recommend, PROGRESS_PREFIX } from './progress.js?v=fe09ebefec';
+import { paintProgress } from './progress-view.js?v=d8ad8c6eed';
 
 let theoryJuza;
 const status = document.querySelector('#theory-status');
@@ -29,20 +30,7 @@ reset.onclick = () => {
 window.addEventListener('pageshow', e => { if (e.persisted && difficulty) refreshProgress(true); });
 window.addEventListener('storage', e => { if (difficulty && (e.key === null || e.key === PROGRESS_PREFIX + id)) refreshProgress(); });
 
-function showStatus(message, retry = false) {
-  const text = document.createElement('p');
-  text.textContent = message;
-  status.replaceChildren(text);
-  status.hidden = false;
-  if (retry) {
-    const button = document.createElement('button');
-    button.className = 'retry-button';
-    button.type = 'button';
-    button.textContent = 'Попробовать снова';
-    button.addEventListener('click', initTheory);
-    status.append(button);
-  }
-}
+const showStatus = (message,retry=false) => showLoadState(status,message,retry?initTheory:null);
 
 async function initTheory() {
   content.hidden = true;
@@ -56,7 +44,7 @@ async function initTheory() {
     }
 
     const { task, config, code } = material;
-    document.title = `${config.title} — CodEGE`;
+    document.title = `${config.title} — YesEGE`;
     document.querySelector('#back-link').href = `index.html?task=${task.number}#catalog`;
     document.querySelector('#task-label').textContent = `Задание № ${task.number} / ${task.title}`;
     document.querySelector('#template-title').textContent = config.title;
@@ -67,15 +55,23 @@ async function initTheory() {
       window.YesEGEJuza?.mount(document.querySelector('#algo-juza'),{defaultMood:'help'});
       const panel = document.querySelector('#algorithm-panel');
       panel.hidden = false;
-      document.querySelector('#algorithm-steps').replaceChildren(...config.steps.map((text, index) => {
+      document.querySelector('#algorithm-steps').replaceChildren(...config.steps.map(text => {
         const li = document.createElement('li');
-        const title = document.createElement('strong');
-        title.textContent = `Шаг ${index + 1}`;
         const p = document.createElement('p'); p.textContent = text;
-        li.append(title, p);
+        li.append(p);
         return li;
       }));
       document.querySelector('#algorithm-example-text').textContent = config.example;
+      const diagram = panel.querySelector('.example-diagram');
+      diagram.hidden = true;
+      if (config.diagramAlt) {
+        const image = diagram.querySelector('img');
+        image.alt = config.diagramAlt;
+        image.onload = () => { diagram.hidden = false; };
+        image.onerror = () => { diagram.hidden = true; };
+        diagram.href = new URL('example.svg',material.folder).href;
+        image.src = diagram.href;
+      }
       const errors = config.mistakes || [];
       const mistakesPanel = document.querySelector('#algorithm-mistakes');
       mistakesPanel.hidden = !errors.length;

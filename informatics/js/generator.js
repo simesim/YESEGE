@@ -1,4 +1,4 @@
-/* Случайный выбор из размеченных фрагментов. Координаты JSON — Unicode code points. */
+/* Случайный выбор из размеченных фрагментов. Координаты в JSON — кодовые точки Юникода. */
 const LEVELS = [15, 30, 50, 75, 100];
 const stringStart = /^(?:(?:fr|rf|br|rb|f|r|b|u))?("""|'''|"|')/i;
 const tokenPattern = /^(?:[\p{L}\p{Nl}_][\p{L}\p{N}\p{M}\p{Pc}]*|(?:0[xX][\da-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|(?:\d[\d_]*(?:\.[\d_]*)?|\.[\d_]+)(?:[eE][+-]?[\d_]+)?)[jJ]?|\*\*=|\/\/=|<<=|>>=|\.\.\.|\*\*|\/\/|<<|>>|==|!=|<=|>=|:=|->|[+\-*/%@&|^]=|[^\s])/u;
@@ -64,7 +64,7 @@ function selectGaps(candidates, total, level, random) {
     while (lo < hi) { const mid = (lo + hi) >> 1; if (sorted[mid].end < gap.start) lo = mid + 1; else hi = mid; }
     return lo;
   });
-  // key = 2 * weight + blockFlag; count paths is unnecessary for random backtracking.
+  // Ключ = удвоенный вес + признак блока; для случайного обратного прохода подсчитывать число путей не нужно.
   const dp = [new Set([0])];
   sorted.forEach((gap, i) => {
     const states = new Set(dp[i]);

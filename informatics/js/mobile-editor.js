@@ -1,6 +1,8 @@
 /* Панель символов: работает с теми же ограничениями, что и обычная клавиатура. */
 export const SYMBOLS = ['(', ')', '[', ']', '{', '}', "'", '"', ':', ',', '.', '=', '==', '!=', '<', '>', '<=', '>=', '+', '-', '*', '/', '//', '%', '**', '_', '#', '\\'];
 export function mountMobileEditor(host, editor) {
+  host.querySelector('.mobile-actions').replaceChildren();
+  host.querySelector('.mobile-symbols').replaceChildren();
   let busy = false;
   const controls = [];
   const actions = [

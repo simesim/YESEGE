@@ -1,11 +1,11 @@
 /* Отдельный поток: тяжёлые вычисления не останавливают интерфейс. */
-const CDN = 'https://cdn.jsdelivr.net/pyodide/v0.28.2/full/';
+const runtimeRoot = new URL('../../vendor/pyodide/', self.location.href).href;
 let runtime, runTest, busy = false;
 async function boot() {
   try {
-    importScripts(`${CDN}pyodide.js`);
-    runtime = await loadPyodide({ indexURL: CDN });
-    const response = await fetch(new URL('python-runner.py', self.location.href));
+    importScripts(`${runtimeRoot}pyodide.js`);
+    runtime = await loadPyodide({ indexURL: runtimeRoot });
+    const response = await fetch(new URL('python-runner.py?v=2b1c7083ac', self.location.href));
     if (!response.ok) throw new Error('Не удалось загрузить обработчик');
     runtime.runPython(await response.text());
     runTest = runtime.globals.get('run_test');

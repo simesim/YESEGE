@@ -31,14 +31,13 @@
         <span>YesEGE<span class="yc-brand-period">.</span></span>
       </a>
       <nav class="yc-shell-nav" aria-label="Предметы и главная">${links}</nav>
-      <div class="yc-shell-countdown" data-exam-subject="${subject}" aria-live="polite"
+      <div class="yc-shell-countdown" data-exam-subject="${subject}"
            title="Дата по проекту расписания ЕГЭ-2027; окончательное расписание может измениться">
-        <span class="yc-shell-countdown-caption">До ЕГЭ по ${subjectLabel} ≈</span>
+        <span class="yc-shell-countdown-caption">До ЕГЭ по ${subjectLabel}</span>
         <strong id="days-counter">—</strong><span>дн.</span>
       </div>
     </div>`;
 
-    const sectionName = page === 'math' ? 'Математика' : page === 'informatics' ? 'Информатика' : 'Выбор предмета';
     const reset = page === 'math' ? '<button type="button" class="yc-shell-reset" id="reset-progress">Сбросить прогресс</button>' : '';
     footer.innerHTML = `
     <div class="yc-shell-container yc-shell-footer-inner">
@@ -50,8 +49,7 @@
       </div>
     </div>`;
 
-    // Пока отсчёт чисто до 1 июня
-    // ПОМЕНЯТЬ СО ВРЕМЕНЕМ 
+    // Приблизительные даты из исходной конфигурации проекта.
     const examDates = { math: [2027, 6, 7], informatics: [2027, 6, 18] };
 
     function updateCountdown() {
@@ -63,7 +61,7 @@
         const output = header.querySelector('#days-counter');
         if (!output) return;
         if (daysLeft >= 0) {
-            output.textContent = String(daysLeft);
+            output.textContent = '≈ ' + String(daysLeft);
         } else {
             output.textContent = '0';
             const caption = header.querySelector('.yc-shell-countdown-caption');

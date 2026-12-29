@@ -4,20 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#FFFFFF">
-    <meta name="description" content="CodEGE — тренажёр шаблонов Python для ЕГЭ по информатике.">
-    <title>CodEGE — тренажёр Python</title>
-    <link rel="icon" type="image/png" href="assets/mascot/juz-head.png">
-    <link rel="apple-touch-icon" href="assets/mascot/juz-head.png">
-    <link rel="stylesheet" href="../shared/base.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/catalog.css">
-      <script defer src="../shared/juza.js"></script>
-<script defer src="../shared/site-shell.js"></script>
-    <script defer src="js/local-file.js"></script>
-    <script type="module" src="js/catalog.js"></script>
-  <link rel="stylesheet" href="../shared/site-shell.css">
-<link rel="stylesheet" href="../shared/juza.css">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="only light">
+    <link rel="preload" href="../assets/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="description" content="YesEGE — тренажёр шаблонов Python для ЕГЭ по информатике.">
+    <title>YesEGE — тренажёр Python</title>
+    <link rel="icon" type="image/png" href="../assets/juz-head.png">
+    <link rel="apple-touch-icon" href="../assets/juz-head.png">
+    <link rel="stylesheet" href="../shared/base.css?v=e7acae0006">
+    <link rel="stylesheet" href="../shared/components.css?v=5c4cfacc91">
+    <link rel="stylesheet" href="../shared/site-shell.css?v=80da442868">
+    <link rel="stylesheet" href="../shared/juza.css?v=53a662981a">
+    <link rel="stylesheet" href="../styles.css?v=8ca37b3a7a">
+    <link rel="stylesheet" href="css/catalog.css?v=8f404f6b9a">
+    <script defer src="../shared/juza.js?v=f55114455e"></script>
+    <script defer src="../shared/site-shell.js?v=3c00066902"></script>
+    <script defer src="js/local-file.js?v=27b2cc8876"></script>
+    <script type="module" src="js/catalog.js?v=0af8b5e83d"></script>
 </head>
 
 <body>
@@ -34,13 +38,8 @@
                 </div>
             </div>
             <div class="hero-art">
-                <svg class="art-decoration" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <path d="M50 0 55 37 82 12 65 44 100 50 65 56 82 88 55 64 50 100 44 64 12 88 35 56 0 50 35 44 12 12 44 37Z" fill="currentColor"/>
-        </svg>
-                <picture class="mascot-picture">
-                    <source media="(prefers-reduced-motion: reduce)" srcset="../shared/juza/curious.png">
-                    <img class="hero-mascot" src="../shared/juza/curious.png" alt="Французский бульдог Джуз — маскот YesCoding, в синей кепке с карандашом" width="362" height="380">
-                </picture>
+                <span class="portrait"><img class="hero-mascot" src="../shared/juza/curious.png" alt="Французский бульдог Джуз — маскот YesCoding, в синей кепке с карандашом" width="362" height="312"></span>
+
             </div>
         </section>
         <section class="catalog" id="catalog" aria-labelledby="catalog-title">
@@ -48,7 +47,7 @@
                 <h2 id="catalog-title">Выбери задание<span>.</span></h2>
                 <p id="catalog-count" aria-live="polite"></p>
             </div>
-            <div id="catalog-status" class="load-state" role="status" aria-live="polite">Загружаем задания…</div>
+            <label class="search-box info-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg><input id="info-search" type="search" placeholder="Найти номер, тему или шаблон…" aria-label="Поиск заданий по информатике"></label><p class="empty-state" id="info-empty" hidden>Ничего не найдено. Попробуй изменить запрос.</p><div id="catalog-status" class="load-state" role="status" aria-live="polite">Загружаем задания…</div>
             <div class="task-grid" id="task-grid" aria-busy="true"></div>
             <div class="progress-footer">
                 <p>Прогресс сохраняется в этом браузере.</p><button type="button" id="reset-all-progress" class="reset-progress" disabled>Сбросить весь прогресс</button></div>
@@ -59,28 +58,21 @@
             <div class="section-heading">
                 <h2 id="how-title">Как заниматься<span>.</span></h2>
             </div>
-            <div class="steps">
-                <article class="step"><span class="step-number">01</span>
+            <div class="how-grid">
+                <article class="how-item"><span class="how-count">01</span>
                     <h3>Выбери номер ЕГЭ</h3>
                     <p>Для кода — построчный разбор. Для остальных заданий — подробный алгоритм решения.</p>
                 </article>
-                <article class="step"><span class="step-number">02</span>
+                <article class="how-item"><span class="how-count">02</span>
                     <h3>Учись на примере</h3>
-                    <p>Восстанови Python или разбери решение без программирования.</p>
+                    <p>Выбери сложность — от 15% пропусков до самостоятельного написания кода.</p>
                 </article>
-                <article class="step"><span class="step-number">03</span>
+                <article class="how-item"><span class="how-count">03</span>
                     <h3>Закрепляй навык</h3>
                     <p>Python проверяется на фиксированных тестах, алгоритмы — по шагам и примерам.</p>
                 </article>
             </div>
-            <div class="levels-panel">
-                <div>
-                    <h3>Пять уровней сложности</h3>
-                    <p>Для Python: от небольших пропусков до самостоятельного кода.</p>
-                </div>
-                <div class="level-strip" aria-label="Пять уровней сложности"><span>15%</span><span>30%</span><span>50%</span><span>75%</span><span>100%</span></div>
-            </div>
-        </section>
+            </section>
     </main>
     <footer class="yc-site-footer" data-site-footer></footer>
 </body>

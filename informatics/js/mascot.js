@@ -6,7 +6,7 @@ export const MASCOT_REACTIONS = Object.freeze({
   hint:{text:'Попробуй применить подсказку к своему коду.',image:'help'},
   checking:{text:'Проверяю решение…',image:'think'},
   error:{text:'Посмотри на первую ошибку в консоли.',image:'oops'},
-  unavailable:{text:'Python не загрузился. Написанный код остаётся в редакторе.',image:'warning'},
+  unavailable:{text:'Код в безопасности — можно продолжать писать, пока Python недоступен.',image:'warning'},
   success:{text:'Отлично! Все тесты пройдены.',image:'happy'},
   mastered:{text:'Шаблон освоен! Отличная работа.',image:'win'},
   reveal:{text:'Сравни фрагмент со своим кодом. В чём разница?',image:'eureka'},
@@ -25,7 +25,7 @@ export function mountMascot(host) {
     message.textContent=reaction.text;
 
     const ongoing=['loading','checking'].includes(next);
-    controller?.set(reaction.image,{hold:ongoing?0:3000,force:true});
+    controller?.set(reaction.image,{hold:ongoing?0:3000,persist:true,force:true});
   }
   set('idle');
   return {set,get state(){return host.dataset.state;}};

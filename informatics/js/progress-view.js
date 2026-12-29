@@ -1,6 +1,6 @@
 /* Общий вид прогресса в каталоге и теории. */
-import { LEVELS } from './difficulty.js';
-import { getStatus } from './progress.js';
+import { LEVELS } from './difficulty.js?v=38ecb7e68b';
+import { getStatus } from './progress.js?v=fe09ebefec';
 export function paintProgress(host, record, { showLevels = true } = {}) {
   const status = document.createElement('span');
   status.className = 'mastery-status';
@@ -18,5 +18,5 @@ export function paintProgress(host, record, { showLevels = true } = {}) {
     }
   } else { status.textContent = 'Прогресс недоступен'; }
   host.replaceChildren(status);
-  if (showLevels && record) host.append(levels);
+  if (showLevels && record?.passedLevels.length) host.append(levels);
 }

@@ -4,19 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#FFFFFF">
-    <title>Шаблон — CodEGE</title>
-    <link rel="icon" type="image/png" href="assets/mascot/juz-head.png">
-    <link rel="apple-touch-icon" href="assets/mascot/juz-head.png">
-    <link rel="stylesheet" href="../shared/base.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/theory.css">
-      <script defer src="../shared/juza.js"></script>
-<script defer src="../shared/site-shell.js"></script>
-    <script defer src="js/local-file.js"></script>
-    <script type="module" src="js/theory.js"></script>
-  <link rel="stylesheet" href="../shared/site-shell.css">
-  <link rel="stylesheet" href="../shared/juza.css">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="only light">
+    <link rel="preload" href="../assets/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <title>Шаблон — YesEGE</title>
+    <link rel="icon" type="image/png" href="../assets/juz-head.png">
+    <link rel="apple-touch-icon" href="../assets/juz-head.png">
+    <link rel="stylesheet" href="../shared/base.css?v=e7acae0006">
+    <link rel="stylesheet" href="../shared/components.css?v=5c4cfacc91">
+    <link rel="stylesheet" href="../shared/site-shell.css?v=80da442868">
+    <link rel="stylesheet" href="../shared/juza.css?v=53a662981a">
+    <link rel="stylesheet" href="css/theory.css?v=050e05dca5">
+    <script defer src="../shared/juza.js?v=f55114455e"></script>
+    <script defer src="../shared/site-shell.js?v=3c00066902"></script>
+    <script defer src="js/local-file.js?v=27b2cc8876"></script>
+    <script type="module" src="js/theory.js?v=c6d9a907e8"></script>
 </head>
 
 <body>
@@ -32,7 +35,13 @@
             <section class="algorithm-panel" id="algorithm-panel" aria-labelledby="algorithm-title" hidden>
                 <div class="guide algorithm-guide"><img id="algo-juza" class="guide-dog" src="../shared/juza/help.png" alt="" width="120" height="120"><div class="algorithm-intro"><span class="algorithm-tag">ПОШАГОВЫЙ РАЗБОР</span><h2 id="algorithm-title">Как решить задание</h2><p>Разбирай шаги последовательно. Здесь не требуется писать Python.</p></div></div>
                 <ol class="algorithm-steps" id="algorithm-steps"></ol>
-                <div class="algorithm-example"><h3>Разобранный пример</h3><p id="algorithm-example-text"></p></div>
+                <div class="algorithm-example">
+                    <div><h3>Разобранный пример</h3><p id="algorithm-example-text"></p></div>
+                    <a class="example-diagram" target="_blank" rel="noopener" hidden>
+                        <img alt="">
+                        <span>Открыть схему крупнее ↗</span>
+                    </a>
+                </div>
                 <div class="algorithm-mistakes" id="algorithm-mistakes" hidden><h3>На что обратить внимание</h3><ul id="algorithm-mistake-list"></ul></div>
                 <a class="button" href="index.html#catalog">Выбрать другое задание</a>
             </section>

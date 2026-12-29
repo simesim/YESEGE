@@ -20,41 +20,60 @@
   function path(name, still=false) {
     return new URL(name+(still?'.png':'.gif'),root).href;
   }
-  function paint(img,name) {
-    if(!known.has(name))return;
-    const src=path(name,reduce.matches);
-    if(img.src!==src){
-      const preview=new Image();
-      preview.onload=()=>{if(img.dataset.juzaMood===name && reduce.matches===src.endsWith('.png'))img.src=src;};
-      preview.src=src;
-    }
-    img.alt='';
-    img.setAttribute('aria-hidden','true');
-    img.dataset.juzaMood=name;
+  // Вне экрана, в фоновой вкладке и при ограничении движения оставляем один кадр.
+  const visible = new WeakSet();
+  function refresh(img) {
+    const name=img.dataset.juzaMood;
+    if (!known.has(name)) return;
+    const still=reduce.matches || document.hidden || !visible.has(img);
+    const url=path(name,still);
+    if(img.src!==url) img.src=url;
   }
-  reduce.addEventListener?.('change',()=>{
-    document.querySelectorAll('img[data-juza-mood]').forEach(img=>paint(img,img.dataset.juzaMood));
+  const observer = new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const img=entry.target;
+      if(entry.isIntersecting) visible.add(img);
+      else visible.delete(img);
+      refresh(img);
+    }
   });
-  function mount(img, options={}) {
-    if (!img) return null;
-    const defaultMood=known.has(options.defaultMood)?options.defaultMood:'idle';
-    let mood='', timer=null, priority=0, permanent=defaultMood;
-    const render=()=>paint(img,mood||permanent);
-    function set(next,{hold=0,weight=0,persist=false,force=false}={}) {
-      if(!known.has(next))return false;
-      if(!force && timer!==null && weight<priority)return false;
-      if(timer!==null){clearTimeout(timer);timer=null;}
+  function paint(img,name) {
+    if(!img||!known.has(name))return;
+    if(!img.dataset.juzaMood) {
+      // Для маленьких портретов рамка остаётся неподвижной при смене эмоции.
+      if (!img.parentElement.matches('.portrait, .juz-frame')) {
+        const frame = document.createElement('span');
+        frame.className = 'juz-frame';
+        img.replaceWith(frame);
+        frame.append(img);
+      }
+      observer.observe(img);
+    }
+    img.dataset.juzaMood=name;
+    refresh(img);
+  }
+  function refreshAll(){
+    document.querySelectorAll('img[data-juza-mood]').forEach(refresh);
+  }
+  reduce.addEventListener?.('change',refreshAll);
+  document.addEventListener('visibilitychange',refreshAll);
+  window.addEventListener('pageshow',refreshAll);
+  function mount(img,options={}){
+    if(!img)return null;
+    let permanent=known.has(options.defaultMood)?options.defaultMood:'idle';
+    let mood=permanent,timer=null,priority=0;
+    paint(img,mood);
+    function set(next,{hold=0,weight=0,persist=false,force=false}={}){
+      if(!known.has(next)||(!force&&timer!==null&&weight<priority))return false;
+      clearTimeout(timer);timer=null;
       if(persist)permanent=next;
       mood=next;priority=weight;
-      render();
-      if(hold>0){timer=setTimeout(()=>{timer=null;priority=0;mood=permanent;render();},hold);}
+      paint(img,next);
+      if(hold>0)timer=setTimeout(()=>{timer=null;priority=0;mood=permanent;paint(img,permanent);},hold);
       return true;
     }
-    function react(name,opts={}) {return set(name,{hold:duration[name]||2500,...opts});}
-
-
-    render();
-    return {set,react,get state(){return mood||permanent;},destroy(){if(timer!==null)clearTimeout(timer);}};
+    function react(name,opts={}){return set(name,{hold:duration[name]||2500,...opts});}
+    return {set,react,get state(){return mood;},destroy(){clearTimeout(timer);observer.unobserve(img);visible.delete(img);delete img.dataset.juzaMood;}};
   }
   global.YesEGEJuza=Object.freeze({mount,path,paint,alt,names:[...known]});
 })(window);
